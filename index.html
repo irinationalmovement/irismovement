@@ -1,1198 +1,4 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>حركة إيرس الوطنية | IRIS National Movement</title>
-    <meta name="description" content="حركة إيرس الوطنية - حركة شبابية وطنية مستقلة، نهضة فكرية رافدية نحو عراق حر ومزدهر." />
-    <meta name="application-name" content="إيرس" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="إيرس" />
-    <meta name="theme-color" content="#7C3AED" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        if (window.tailwind) {
-            tailwind.config = {
-                darkMode: ['selector', '[data-theme="dark"]'],
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif']
-                        }
-                    }
-                }
-            };
-        }
-    </script>
-
-    <style>
-        /* Color tokens for Royal Iris light and dark themes */
-        :root,
-        [data-theme="light"] {
-            --bg-main: #FAF8FF;
-            --bg-surface: #FFFFFF;
-            --bg-surface-alt: #F4EFFF;
-            --bg-header: rgba(255, 255, 255, 0.96);
-            --text-primary: #1E1B2E;
-            --text-secondary: #4C4466;
-            --text-muted: #756B94;
-            --border-color: #E2D5FF;
-            --iris-primary: #6D28D9;
-            --iris-vivid: #7C3AED;
-            --iris-light-tint: #9D6BFF;
-            --shadow-card: 0 10px 26px -10px rgba(109, 40, 217, 0.12);
-            --hero-bg: radial-gradient(circle at 50% 30%, rgba(157, 107, 255, 0.16) 0%, rgba(124, 58, 237, 0.06) 48%, #FAF8FF 80%);
-            --sig-stage-bg: radial-gradient(circle at 40% 35%, rgba(157, 107, 255, 0.34) 0%, rgba(76, 29, 149, 0.92) 70%, rgba(36, 12, 82, 0.98) 100%);
-        }
-
-        [data-theme="dark"] {
-            --bg-main: #0A0617;
-            --bg-surface: #150E2C;
-            --bg-surface-alt: #221647;
-            --bg-header: rgba(10, 6, 23, 0.96);
-            --text-primary: #F8FAFC;
-            --text-secondary: #DCD0F5;
-            --text-muted: #A999D1;
-            --border-color: #432A85;
-            --iris-primary: #7C3AED;
-            --iris-vivid: #8B5CF6;
-            --iris-light-tint: #A67BFF;
-            --shadow-card: 0 12px 32px -10px rgba(124, 58, 237, 0.28);
-            --hero-bg: radial-gradient(circle at 50% 30%, rgba(166, 123, 255, 0.24) 0%, rgba(124, 58, 237, 0.14) 50%, #0A0617 82%);
-            --sig-stage-bg: radial-gradient(circle at 40% 35%, rgba(166, 123, 255, 0.30) 0%, rgba(34, 22, 71, 0.95) 70%, rgba(10, 6, 23, 1) 100%);
-        }
-
-        body {
-            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-primary);
-            transition: background-color 0.18s ease, color 0.18s ease;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        .theme-header {
-            background-color: var(--bg-header);
-            border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-        }
-
-        .theme-surface {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            box-shadow: var(--shadow-card);
-        }
-
-        .theme-surface-alt {
-            background-color: var(--bg-surface-alt);
-            border: 1px solid var(--border-color);
-        }
-
-        .theme-input {
-            background-color: var(--bg-main);
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            transition: border-color 0.12s ease, box-shadow 0.12s ease;
-        }
-
-        .theme-input:focus {
-            outline: none;
-            border-color: var(--iris-light-tint);
-            box-shadow: 0 0 0 3px rgba(166, 123, 255, 0.18);
-        }
-
-        .text-sec { color: var(--text-secondary); }
-        .text-mut { color: var(--text-muted); }
-        .border-thm { border-color: var(--border-color); }
-
-        .hero-backdrop {
-            background: var(--hero-bg);
-        }
-
-        .btn-iris-royal {
-            background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A67BFF 100%);
-            color: #FFFFFF;
-            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
-            transition: transform 0.12s ease, filter 0.12s ease;
-        }
-
-        .btn-iris-royal:hover {
-            filter: brightness(1.06);
-            transform: translateY(-1px);
-        }
-
-        @keyframes fadeUpFast {
-            from { opacity: 0.7; transform: translateY(3px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .animate-view {
-            animation: fadeUpFast 0.14s ease-out both;
-        }
-
-        /* Smooth collapsible accordion drawers */
-        .sandana-collapse {
-            display: grid;
-            grid-template-rows: 0fr;
-            transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .sandana-collapse.open {
-            grid-template-rows: 1fr;
-        }
-
-        .sandana-collapse-inner {
-            overflow: hidden;
-        }
-
-        /* Hero orbital ring + sun/moon accents */
-        .iris-hero-sun-stage {
-            position: relative;
-            isolation: isolate;
-            display: grid;
-            place-items: center;
-            width: clamp(13rem, 24vw, 17rem);
-            aspect-ratio: 1;
-        }
-
-        .iris-hero-orbit {
-            position: absolute;
-            inset: 2%;
-            border: 1px solid rgba(192, 132, 252, 0.32);
-            border-radius: 50%;
-            box-shadow: 0 0 24px rgba(168, 85, 247, 0.18), inset 0 0 18px rgba(168, 85, 247, 0.1);
-            z-index: 0;
-            animation: irisOrbitSpin 32s linear infinite;
-        }
-
-        .iris-celestial {
-            position: absolute;
-            display: block;
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        .iris-celestial-sun {
-            width: 24px;
-            height: 24px;
-            top: -12px;
-            left: calc(50% - 12px);
-            background: radial-gradient(circle at 35% 35%, #fff8bd 0 12%, #ffe66d 35%, #f5a900 78%);
-            box-shadow: 0 0 9px 4px rgba(255, 210, 55, 0.7), 0 0 24px 8px rgba(255, 184, 0, 0.36);
-        }
-
-        .iris-celestial-moon {
-            width: 22px;
-            height: 22px;
-            bottom: 4px;
-            right: 12%;
-            background: radial-gradient(circle at 35% 35%, #fff 0 10%, #e7dcff 45%, #a78bfa 100%);
-            box-shadow: 0 0 9px 4px rgba(221, 206, 255, 0.72), 0 0 22px 8px rgba(167, 139, 250, 0.35);
-            overflow: hidden;
-        }
-
-        .iris-celestial-moon:after {
-            content: "";
-            position: absolute;
-            width: 19px;
-            height: 19px;
-            top: -4px;
-            left: 8px;
-            border-radius: 50%;
-            background: #170a2c;
-            box-shadow: -2px 0 5px rgba(221, 206, 255, 0.3);
-        }
-
-        .iris-hero-halo {
-            position: absolute;
-            inset: 18%;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(126, 34, 206, 0.28), rgba(88, 28, 135, 0.1) 58%, transparent 72%);
-            filter: blur(7px);
-            z-index: 0;
-        }
-
-        .iris-hero-emblem {
-            position: relative;
-            z-index: 2;
-            filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.34));
-        }
-
-        @keyframes irisOrbitSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .iris-hero-orbit { animation: none; }
-        }
-
-        /* Stroke draw animation for sun emblem */
-        @keyframes drawSunOnce {
-            0% { stroke-dashoffset: var(--sun-dash, 220); opacity: 0.35; }
-            15% { opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 1; }
-        }
-
-        .sun-draw-once {
-            stroke-dasharray: var(--sun-dash, 220);
-            stroke-dashoffset: var(--sun-dash, 220);
-            animation: drawSunOnce var(--sun-dur, 0.85s) cubic-bezier(0.22, 1, 0.36, 1) var(--sun-delay, 0s) forwards;
-            will-change: stroke-dashoffset, opacity;
-        }
-
-        /* Signature stage and stroke animation */
-        .iris-signature-stage {
-            background: var(--sig-stage-bg);
-            position: relative;
-            overflow: hidden;
-        }
-
-        @keyframes drawSigOnce {
-            0% { stroke-dashoffset: var(--sig-dash, 1150); opacity: 0.3; }
-            15% { opacity: 1; }
-            100% { stroke-dashoffset: 0; opacity: 1; }
-        }
-
-        .sig-draw-once {
-            stroke-dasharray: var(--sig-dash, 1150);
-            stroke-dashoffset: var(--sig-dash, 1150);
-            animation: drawSigOnce var(--sig-dur, 1.2s) cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay, 0s) forwards;
-            will-change: stroke-dashoffset, opacity;
-        }
-
-        /* 3D flippable ID card */
-        .id-flip-scene {
-            perspective: 1200px;
-            cursor: pointer;
-        }
-
-        .id-flip-card {
-            display: grid;
-            transform-style: preserve-3d;
-            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
-        }
-
-        .id-flip-card.is-flipped {
-            transform: rotateY(180deg);
-        }
-
-        .id-flip-face {
-            grid-area: 1 / 1;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            min-height: 215px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .id-flip-back {
-            transform: rotateY(180deg);
-        }
-
-        .id-tier-council {
-            background: linear-gradient(135deg, #160736 0%, #3B0D7A 48%, #6D28D9 100%);
-            border: 1.5px solid rgba(233, 213, 255, 0.55);
-            box-shadow: 0 18px 36px -12px rgba(88, 28, 135, 0.55);
-        }
-
-        .id-tier-member {
-            background: linear-gradient(135deg, #241154 0%, #5B21B6 55%, #8B5CF6 100%);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            box-shadow: 0 14px 28px -10px rgba(109, 40, 217, 0.38);
-        }
-    </style>
-</head>
-<body class="antialiased selection:bg-purple-600 selection:text-white">
-    <!-- Top Header -->
-    <header class="fixed top-0 inset-x-0 z-40 theme-header">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-3">
-                <div class="flex items-center gap-3">
-                    <button type="button" onclick="openSidebar()" aria-label="فتح القائمة الجانبية" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-purple-700 dark:text-purple-200 transition-all active:scale-95">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h16M4 18h16" />
-                        </svg>
-                    </button>
-
-                    <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-start group">
-                        <div class="w-11 h-11 flex items-center justify-center group-hover:scale-105 transition-transform">
-                            <span id="header-sun-host" class="w-10 h-10 flex items-center justify-center text-purple-700 dark:text-white"></span>
-                        </div>
-                        <div class="flex flex-col">
-                            <span id="brand-title-text" class="text-base sm:text-lg font-black leading-none">حركة إيرس الوطنية</span>
-                            <span class="text-[11px] font-semibold text-purple-600 dark:text-purple-300 mt-1">Iris National Movement</span>
-                        </div>
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-2 sm:gap-2.5">
-                    <button type="button" onclick="toggleLanguage()" aria-label="تبديل اللغة" class="h-11 px-3.5 rounded-2xl theme-surface hover:border-purple-400 flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200 transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                        </svg>
-                        <span id="lang-btn-label">EN</span>
-                    </button>
-
-                    <button type="button" onclick="toggleTheme()" aria-label="تبديل المظهر" class="w-11 h-11 rounded-2xl theme-surface hover:border-purple-400 flex items-center justify-center text-purple-700 dark:text-amber-300 transition-all">
-                        <svg id="theme-icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
-                        <svg id="theme-icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Slide-Out Sidebar Drawer -->
-    <div id="sidebar-overlay" onclick="closeSidebar()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm transition-opacity"></div>
-    <aside id="sidebar-panel" data-open="false" class="fixed top-0 bottom-0 right-0 z-50 w-80 max-w-[86vw] theme-surface border-l border-thm shadow-2xl translate-x-full transition-transform duration-200 flex flex-col justify-between p-5 overflow-y-auto">
-        <div>
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-thm">
-                <div class="flex items-center gap-2.5">
-                    <span id="sidebar-sun-host" class="w-7 h-7 flex items-center justify-center text-purple-700 dark:text-purple-200"></span>
-                    <h2 id="sidebar-brand" class="text-base font-black">حركة إيرس الوطنية</h2>
-                </div>
-                <button type="button" onclick="closeSidebar()" aria-label="إغلاق" class="w-8 h-8 rounded-xl theme-surface-alt flex items-center justify-center text-sec hover:text-purple-600">✕</button>
-            </div>
-            <nav id="sidebar-nav-links" class="space-y-1"></nav>
-        </div>
-
-        <div class="pt-4 mt-4 border-t border-thm space-y-2.5">
-            <button type="button" onclick="sidebarNavigate('iphone-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-purple-700 via-purple-600 to-indigo-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
-                <span id="sidebar-iphone-label" class="text-xs sm:text-sm font-extrabold">تثبيت التطبيق للآيفون</span>
-                <span class="text-xs">←</span>
-            </button>
-
-            <button type="button" onclick="sidebarNavigate('android-install')" class="w-full p-3.5 rounded-2xl bg-gradient-to-l from-indigo-800 via-purple-700 to-fuchsia-800 hover:brightness-110 text-white flex items-center justify-between shadow-md transition-all">
-                <span id="sidebar-android-label" class="text-xs sm:text-sm font-extrabold">تثبيت التطبيق للأندرويد</span>
-                <span class="text-xs">←</span>
-            </button>
-        </div>
-    </aside>
-
-    <!-- Main Dynamic Container -->
-    <main id="main-content" class="pt-20 min-h-screen"></main>
-
-    <!-- Footer -->
-    <footer class="theme-surface border-t border-thm pt-12 pb-8 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
-            <div class="inline-flex items-center gap-3 px-6 py-4 rounded-2xl theme-surface-alt border border-purple-400/45 shadow-sm mb-6">
-                <span id="footer-sun-host" class="w-7 h-7 flex items-center justify-center text-purple-700 dark:text-purple-200 shrink-0"></span>
-                <span id="footer-motto" class="text-base sm:text-xl font-black text-purple-800 dark:text-purple-100">
-                    لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ
-                </span>
-            </div>
-
-            <p class="text-xs text-mut mb-7">قنوات التواصل الرسمية ستُضاف هنا بعد اعتماد روابطها والتحقق منها.</p>
-
-            <div class="w-full border-t border-thm pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mut">
-                <span class="font-bold text-purple-700 dark:text-purple-300">حركة إيرس الوطنية — Iris National Movement</span>
-                <span>© 2026</span>
-            </div>
-            <div class="max-w-3xl text-center text-[11px] text-mut leading-relaxed mt-5">
-                هذا الموقع واجهة معاينة تفاعلية؛ لا تُعد البيانات المحلية طلبات رسمية أو عضويات معتمدة. لا تُدخل معلومات شخصية حساسة.
-            </div>
-        </div>
-    </footer>
-
-    <!-- Toast Notification Box -->
-    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl bg-purple-950 border border-purple-400/40 text-white text-xs sm:text-sm font-bold shadow-2xl">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-        <span id="toast-text"></span>
-    </div>
-
-    <script>
-        /**
-         * =====================================================================
-         * 1. Core Data & Content Constants (Excluded: history, archive, privacy)
-         * =====================================================================
-         */
-        const IRAQ_GOVERNORATES = [
-            'بغداد', 'البصرة', 'نينوى', 'أربيل', 'النجف الأشرف', 'كربلاء المقدسة',
-            'السليمانية', 'الأنبار', 'بابل', 'ديالى', 'ذي قار', 'صلاح الدين',
-            'واسط', 'المثنى', 'القادسية', 'ميسان', 'كركوك', 'دهوك'
-        ];
-
-        const IRIS_PILLARS = [
-            { id: 'mithaq', title: 'الميثاق', hint: 'لماذا الميثاق؟ وما الذي يرسخه في مسيرة الحركة؟', body: 'لماذا الميثاق؟ لأن العمل الوطني الجاد يحتاج إلى وثيقة مرجعية واضحة تحفظ الثوابت، وتضبط المسار، وتضمن التزام الجميع بالمبادئ والقيم التي قامت عليها الحركة منذ تأسيسها.' },
-            { id: 'watan', title: 'الوطن', hint: 'العراق بوصفه الهوية الجامعة والغاية العليا', body: 'الوطن هو الأرض والتاريخ والذاكرة والمستقبل المشترك لكل العراقيين. في حركة إيرس الوطنية، يُنظر إلى العراق كقيمة جامعة وواجب يقتضي العمل الدؤوب لحماية سيادته وتعزيز استقراره.' },
-            { id: 'aqida', title: 'العقيدة', hint: 'الإيمان الراسخ بالقيم الوطنية والإنسانية والأخلاقية', body: 'نعني بالعقيدة الإيمان الراسخ بالمبادئ والقيم التي تحكم سلوكنا الوطني: الإيمان بحق الإنسان في الكرامة والحرية، وبقوة الشباب في التغيير الإيجابي.' },
-            { id: 'nasab', title: 'النسب', hint: 'الامتداد الحضاري والانتماء الأصيل لأرض الرافدين', body: 'نسبنا الوطني والحضاري يمتد إلى أرض الرافدين وتاريخها العريق، وإلى تضحيات الأجيال التي حافظت على كرامة هذا البلد.' }
-        ];
-
-        const WHO_IS_IRIS = [
-            { id: 'w1', title: 'من نحن', body: 'نحن حركة إيرس الوطنية؛ حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026، تضم شباباً ومواطنين عراقيين يعملون بروح الفريق لبناء دولة قوية ومجتمع متماسك.' },
-            { id: 'w2', title: 'لماذا تأسست حركة إيرس الوطنية', body: 'تأسست الحركة لإيجاد إطار وطني شبابي مستقل يجمع الطاقات الفاعلة، ويطرح رؤى واقعية ومسؤولة، ويعزز الوعي والمشاركة الإيجابية.' },
-            { id: 'w3', title: 'ما الذي نسعى إليه', body: 'نسعى إلى بناء واقع أفضل يرتكز على سيادة القانون، التنمية المستدامة، تمكين الشباب والمرأة، تطوير التعليم والبيئة، وتحقيق العدالة وتكافؤ الفرص.' },
-            { id: 'w4', title: 'بماذا نؤمن', body: 'نؤمن بأن العراق يستحق الأفضل دائماً، وبأن الشباب هم صُنّاع الغد، وبأن الاستقلالية والعمل السلمي والشفافية هي السبيل الحقيقي لصناعة النهضة.' },
-            { id: 'w5', title: 'حكاية إيرس', body: 'بدأت حكاية إيرس من فكرة ونواة حملها المؤسس أمجد كريم محمود، لتبقى الحرية إرثاً حقيقياً لا حلماً للأجيال.' }
-        ];
-
-        const DIRECTIVES_15 = [
-            {
-                group: 'أولاً: الهوية والرمز والاستقلالية (1 — 3)',
-                items: [
-                    { n: 1, title: 'لماذا شمس سيدة الشمس آيا والحاكمات الرافديات؟', body: 'استلهمنا رمز الشمس المشرقة من إرث الرافدين العريق ومن سيدة الشمس آيا بوصفها حاكمة بابلية ارتبط اسمها بالعدل والضياء والنظام المدني.' },
-                    { n: 2, title: 'لماذا نهضة فكرية رافدية؟', body: 'لأن العراق وبلاد الرافدين لم ينهضا يوماً بالارتجال، بل بالفكر العميق، والعلم، والوعي الحضاري المتجذر في أرض صنعت الكتابة والقانون والمدنية.' },
-                    { n: 3, title: 'كيف نحمي استقلالية القرار الوطني؟', body: 'نحمي استقلالية القرار من خلال التمويل الذاتي من الأعضاء جميعاً، والشفافية المؤسسية، والالتزام بالمعايير الوطنية الخالصة.' }
-                ]
-            },
-            {
-                group: 'ثانياً: الدولة والقانون والعمل المدني (4 — 6)',
-                items: [
-                    { n: 4, title: 'ما دور الشباب في بناء الدولة والمؤسسات؟', body: 'الشباب هم العمود الفقري لأي تحول حقيقي؛ ودورهم يمتد إلى التخطيط، والكفاءة، والرقابة البناءة، والمشاركة الفاعلة في ترسيخ المؤسسات.' },
-                    { n: 5, title: 'لماذا نتمسك بالعمل السلمي والمدني المنظم؟', body: 'لأن البناء المستدام لا يتحقق إلا عبر الحوار المسؤول، واحترام القانون، وتنظيم الطاقات المجتمعية في أطر مدنية واضحة.' },
-                    { n: 6, title: 'كيف نرسخ الشفافية والنزاهة في الأداء؟', body: 'نرسخ الشفافية بجعل الوضوح قاعدة ثابتة في القرار والخطاب والعمل التنظيمي، وبإخضاع كل مبادرة لمعايير المساءلة.' }
-                ]
-            },
-            {
-                group: 'ثالثاً: الكرامة والعدالة والوعي المجتمعي (7 — 9)',
-                items: [
-                    { n: 7, title: 'كيف نصون كرامة المواطن ونعزز العدالة الاجتماعية؟', body: 'من خلال الدفاع عن تكافؤ الفرص، واحترام حقوق الإنسان، والعمل على بيئة تضمن العيش الكريم والعمل اللائق لكل مواطن.' },
-                    { n: 8, title: 'لماذا نولي الوعي الثقافي والفكري أولوية؟', body: 'لأن الوعي المستنير هو الحصن الأول أمام التضليل والانقسام؛ فالمجتمع الواعي القادر على الحوار الهادئ هو الأقدر على حماية مستقبله.' },
-                    { n: 9, title: 'كيف نربط الأصالة بالانفتاح المعرفي الحديث؟', body: 'نعتز بجذورنا الرافدية والتاريخية دون انغلاق، وننفتح على العلوم والتجارب الحديثة بروح نقدية واعية تخدم الإنسان والوطن.' }
-                ]
-            },
-            {
-                group: 'رابعاً: التنمية والبيئة والتكافل (10 — 12)',
-                items: [
-                    { n: 10, title: 'ما رؤيتنا للتنمية الاقتصادية المستدامة؟', body: 'نرى التنمية كمسار إنتاجي متوازن يدعم المبادرات الشابة، ويعزز الكفاءات المحلية، ويحول الموارد إلى قيمة مستدامة للأجيال.' },
-                    { n: 11, title: 'لماذا تُعد حماية البيئة والماء واجباً وطنياً؟', body: 'لأن الأرض والماء والمناخ هي شريان الحياة ومستقبل الأبناء؛ وحمايتها مسؤولية أخلاقية ووطنية تتطلب وعياً يومياً.' },
-                    { n: 12, title: 'كيف نقوي التكافل والتضامن بين أبناء المجتمع؟', body: 'عبر المبادرات الاجتماعية والخدمية والإنسانية التي تترجم روح الأخوة الوطنية إلى أفعال ملموسة تعزز التماسك المجتمعي.' }
-                ]
-            },
-            {
-                group: 'خامساً: الرؤية بعيدة المدى وإرث الأجيال (13 — 15)',
-                items: [
-                    { n: 13, title: 'لماذا نفضل التخطيط بعيد المدى على الحلول المؤقتة؟', body: 'لأن التخطيط الاستراتيجي يبني قواعد متينة قادرة على الصمود أمام المتغيرات بدلاً من الاكتفاء بالمعالجات المؤقتة.' },
-                    { n: 14, title: 'ما أهمية الذوق العام والأخلاق في الخطاب الوطني؟', body: 'الخطاب الراقي والانضباط الأخلاقي يعكسان نضج الفكرة واحترام الجمهور، ويجعلان الاختلاف وسيلة لإثراء الرأي.' },
-                    { n: 15, title: 'لماذا الحرية إرث لا حلماً للأجيال؟', body: 'لأن الحرية والكرامة الحقيقية يجب أن تتحول بالعمل والوعي والثبات إلى إرث راسخ ومصون تتوارثه الأجيال.' }
-                ]
-            }
-        ];
-
-        const FAQS_15 = [
-            {
-                group: 'أولاً: التأسيس والقيادة والمستشار القانوني',
-                items: [
-                    { n: 1, q: 'من هو مؤسس حركة إيرس الوطنية؟', a: 'مؤسس حركة إيرس الوطنية ورئيس المجلس الوطني هو أمجد كريم محمود.' },
-                    { n: 2, q: 'متى تأسست حركة إيرس الوطنية؟', a: 'تأسست حركة إيرس الوطنية في 3 تشرين الأول 2026 كحركة شبابية وطنية مستقلة.' },
-                    { n: 3, q: 'من هو المستشار القانوني لحركة إيرس الوطنية؟', a: 'المستشار القانوني لحركة إيرس الوطنية هو جعفر كرار البحراني.' },
-                    { n: 4, q: 'ما هي طبيعة حركة إيرس الوطنية؟', a: 'هي حركة شبابية وطنية مستقلة تؤمن بالعمل المدني السلمي، وسيادة القانون، وتعزيز روح المواطنة.' },
-                    { n: 5, q: 'ما قصة الشعار المستلهم من سيدة الشمس آيا؟', a: 'يستلهم الشعار رمز الشمس المشرقة من سيدة الشمس آيا بوصفها حاكمة بابلية عُرفت بالعدل والنظام والضياء.' }
-                ]
-            },
-            {
-                group: 'ثانياً: المصاريف، المواقف، والشفافية',
-                items: [
-                    { n: 6, q: 'من أين تأتي مصاريف الحركة وتمويل أنشطتها؟', a: 'المصاريف من عندنا نحن الأعضاء جميعاً؛ فالحركة تعتمد على مساهمات أعضائها الذاتية الطوعية حفاظاً على استقلاليتها.' },
-                    { n: 7, q: 'كيف تحدد حركة إيرس الوطنية مواقفها؟', a: 'تحدد الحركة مواقفها بناءً على المصلحة الوطنية العليا، ومبادئها الفكرية، ومؤسساتها التنظيمية.' },
-                    { n: 8, q: 'هل تشارك الحركة في المبادرات المجتمعية والخدمية؟', a: 'نعم، تولي الحركة اهتماماً كبيراً بالمبادرات الشبابية، التوعوية، البيئية، والمجتمعية في المحافظات.' },
-                    { n: 9, q: 'كيف يتم الحفاظ على استقلال قرار الحركة؟', a: 'من خلال الاعتماد الذاتي للأعضاء، والالتزام بالنظام الداخلي، ورفض أي ارتباطات تمس استقلالية القرار الوطني.' },
-                    { n: 10, q: 'أين تُنشر بيانات الحركة ومواقفها الرسمية؟', a: 'تُنشر الأخبار والبيانات والتغطيات الميدانية عبر صفحة المركز الإعلامي المستقلة.' }
-                ]
-            },
-            {
-                group: 'ثالثاً: العضوية والمشاركة المستقبلية',
-                items: [
-                    { n: 11, q: 'كيف يمكنني الانضمام إلى حركة إيرس الوطنية؟', a: 'عبر الضغط على "انضم معنا" وإكمال الخطوات الثلاث في استمارة الانضمام.' },
-                    { n: 12, q: 'ماذا يحدث بعد إتمام خطوات الانضمام؟', a: 'يتحول الخيار إلى ملفك الشخصي وتبدأ فترة مراجعة الطلب لمدة 3 ساعات ليُعتمد تلقائياً بعدها.' },
-                    { n: 13, q: 'متى تظهر هوية الحركة وشارة عضو معتمد؟', a: 'بعد إتمام فترة المراجعة واعتماد الطلب تظهر شارة عضو معتمد وبطاقة الهوية برقم ID عشوائي.' },
-                    { n: 14, q: 'هل يوجد دليل قانوني يوضح إطار عمل الحركة؟', a: 'نعم، توجد صفحة "الدليل القانوني" التي تضم 7 محاور مستندة إلى الدستور والقانون العراقي.' },
-                    { n: 15, q: 'كيف يمكن تثبيت الموقع كتطبيق على الآيفون أو الأندرويد باسم "إيرس"؟', a: 'من أسفل القائمة الجانبية اختر "تثبيت التطبيق للآيفون" أو "تثبيت التطبيق للأندرويد" واتبع الخطوات الثلاث.' }
-                ]
-            }
-        ];
-
-        const LEGAL_7 = [
-            { num: 1, title: 'حرية التعبير', lawRef: 'الدستور العراقي لعام 2005 — المادة (38 / أولاً)', summary: 'كفالة حرية التعبير عن الرأي بكل الوسائل بما لا يخل بالنظام العام والآداب.', detail: 'يكفل الدستور العراقي حرية التعبير عن الرأي باعتبارها ركيزة أساسية في الحياة المدنية والوطنية.' },
-            { num: 2, title: 'الآداب والذوق العام', lawRef: 'الدستور العراقي لعام 2005 — المواد (37 و38)', summary: 'الالتزام بالآداب العامة وصون الذوق العام واحترام كرامة المواطنين.', detail: 'تؤكد المبادئ القانونية والدستورية على ضرورة احترام الذوق العام والآداب المجتمعية وكرامة الإنسان.' },
-            { num: 3, title: 'حرية التفكير', lawRef: 'الدستور العراقي لعام 2005 — المادة (42)', summary: 'حرية الفكر والضمير والبحث العلمي وطرح الرؤى الفكرية بمسؤولية.', detail: 'تستند النهضة الفكرية إلى حرية التفكير والاجتهاد البنّاء في طرح الأفكار التنموية والوطنية.' },
-            { num: 4, title: 'دعم المجتمع والمنظمات غير الحكومية', lawRef: 'الدستور العراقي لعام 2005 — المادة (45 / ثانياً)', summary: 'تنظيم عمل منظمات المجتمع المدني وتعزيز المبادرات المجتمعية والتطوعية.', detail: 'ينظم القانون العراقي عمل المنظمات والمبادرات المدنية لدعم المجتمع وخدمة الصالح العام.' },
-            { num: 5, title: 'المنظمات الحكومية', lawRef: 'الدستور العراقي لعام 2005 — المؤسسات والهيئات العامة', summary: 'إطار عمل المؤسسات والهيئات الحكومية وخدمة المواطنين وفق القانون.', detail: 'تعمل المؤسسات الحكومية وفق الدستور والقوانين الإدارية لخدمة المواطنين.' },
-            { num: 6, title: 'حق تأسيس الحركة للمواطنين', lawRef: 'الدستور العراقي لعام 2005 — المادة (39 / أولاً)', summary: 'حق المواطنين في تأسيس الجمعيات والكيانات والانضمام إليها وفق القانون.', detail: 'تكفل المادة (39) من الدستور العراقي حق المواطنين في تأسيس الكيانات والجمعيات والانضمام إليها.' },
-            { num: 7, title: 'المعاهدات الدولية والمصادر الرسمية', lawRef: 'الدستور العراقي لعام 2005 — المادة (8)', summary: 'الاستناد إلى النصوص الدستورية والتشريعات المنشورة رسمياً.', detail: 'تُستمد المرجعية القانونية من الدستور والقوانين المنشورة رسمياً والاتفاقيات المصدقة.' }
-        ];
-
-        const SIGNATURE_STEPS_3 = [
-            { step: 1, title: '1. رسم قرص الشمس الصاعدة وأشعتها الثمانية', detail: 'ابدأ برسم قوس الشمس الصاعدة في المنتصف ثم أضف الأشعة الممتدة حوله بتوازن.' },
-            { step: 2, title: '2. رسم المنحنى السفلي المتصل', detail: 'انزل من قاعدة الشمس نحو اليسار لتكوين التموج الانسيابي المتصل بثبات.' },
-            { step: 3, title: '3. سحب الخط التوقيعي الطويل نحو اليمين', detail: 'أكمل القوس الدائري على اليسار ثم مدّ الخط التوقيعي الواضح باتجاه اليمين.' }
-        ];
-
-        const IPHONE_STEPS_3 = [
-            { step: 1, title: 'الخطوة الأولى: فتح الموقع في متصفح سفاري (Safari) والضغط على المشاركة', detail: 'افتح رابط الموقع باستخدام Safari في جهاز الآيفون ثم اضغط على زر المشاركة.' },
-            { step: 2, title: 'الخطوة الثانية: اختيار "إضافة إلى الشاشة الرئيسية"', detail: 'اختر "إضافة إلى الشاشة الرئيسية" وستجد اسم التطبيق باسم "إيرس".' },
-            { step: 3, title: 'الخطوة الثالثة: تأكيد الإضافة باسم "إيرس"', detail: 'اضغط على "إضافة" لتظهر أيقونة التطبيق مباشرة على الشاشة الرئيسية.' }
-        ];
-
-        const ANDROID_STEPS_3 = [
-            { step: 1, title: 'الخطوة الأولى: فتح الموقع في كروم (Chrome) وفتح القائمة', detail: 'افتح الموقع في متصفح Chrome على الأندرويد ثم اضغط على قائمة الخيارات (⋮).' },
-            { step: 2, title: 'الخطوة الثانية: اختيار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"', detail: 'اختر خيار التثبيت ليُضبط الاسم المختصر للتطبيق باسم "إيرس".' },
-            { step: 3, title: 'الخطوة الثالثة: تأكيد التثبيت', detail: 'اضغط على "تثبيت" لإضافة أيقونة "إيرس" إلى شاشة هاتفك.' }
-        ];
-
-        const I18N = {
-            ar: {
-                brandName: 'حركة إيرس الوطنية',
-                heroMotto: 'نهضة فكرية رافدية',
-                heroDesc: 'حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026، لبناء عراق حر ومزدهر.',
-                navHome: 'الرئيسية',
-                navAbout: 'من نحن',
-                navDiscover: 'تعرف على الحركة',
-                navMedia: 'المركز الإعلامي',
-                navStructure: 'هيكلة الحركة',
-                navLegal: 'الدليل القانوني',
-                navProgram: 'البرنامج الوطني',
-                navContact: 'تواصل معنا',
-                navJoin: 'انضم معنا',
-                navProfile: 'ملفك الشخصي',
-                navIphone: 'تثبيت التطبيق للآيفون',
-                navAndroid: 'تثبيت التطبيق للأندرويد',
-                langToggle: 'EN',
-                footerMotto: 'لِتَبْقَى الحُرِّيَّةُ إِرْثاً لَا حُلْماً لِلْأَجْيَالِ',
-                replaySigBtn: 'إعادة رسم التوقيع',
-                sigStepsBtn: 'خطوات التوقيع',
-                founderSigBtn: 'توقيع المؤسس',
-                founderName: 'أمجد كريم محمود'
-            },
-            en: {
-                brandName: 'Iris National Movement',
-                heroMotto: 'Mesopotamian Intellectual Renaissance',
-                heroDesc: 'An independent national youth movement founded on October 3, 2026, for a free and prosperous Iraq.',
-                navHome: 'Home',
-                navAbout: 'About Us',
-                navDiscover: 'Discover the Movement',
-                navMedia: 'Media Center',
-                navStructure: 'Movement Structure',
-                navLegal: 'Legal Guide',
-                navProgram: 'National Program',
-                navContact: 'Contact Us',
-                navJoin: 'Join Us',
-                navProfile: 'Your Profile',
-                navIphone: 'Install App for iPhone',
-                navAndroid: 'Install App for Android',
-                langToggle: 'عربي',
-                footerMotto: 'May Freedom Remain a Legacy, Not Merely a Dream for Generations',
-                replaySigBtn: 'Replay Signature',
-                sigStepsBtn: 'Signature Steps',
-                founderSigBtn: "Founder's Signature",
-                founderName: 'Amjad Kareem Mahmood'
-            }
-        };
-
-        /**
-         * =====================================================================
-         * 2. State, Storage & Live Preview Helpers
-         * =====================================================================
-         */
-        const STORAGE_JOIN_KEY = 'iris_live_v2_join_request';
-        const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
-
-        let joinTimerInterval = null;
-        let joinPreviewRaf = null;
-        let toastTimer = null;
-
-        function escapeAttr(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        function safeReadJson(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch (_) {
-                return fallback;
-            }
-        }
-
-        function safeWriteJson(key, val) {
-            try {
-                localStorage.setItem(key, JSON.stringify(val));
-            } catch (_) {
-                // Ignore storage quota errors in restricted frames
-            }
-        }
-
-        function generateRandomOtp() {
-            return String(Math.floor(100000 + Math.random() * 900000));
-        }
-
-        function generateRandomMemberId() {
-            return 'IRIS-' + Math.floor(100000 + Math.random() * 900000);
-        }
-
-        function defaultJoinState() {
-            return {
-                step: 1,
-                fullName: '',
-                governorate: IRAQ_GOVERNORATES[0],
-                birthDay: '',
-                birthMonth: '',
-                birthYear: '',
-                district: '',
-                landmark: '',
-                phone: '',
-                specialty: '',
-                reason: '',
-                email: '',
-                password: '',
-                generatedOtp: generateRandomOtp(),
-                enteredOtp: '',
-                submittedAt: null,
-                approveAfterMs: THREE_HOURS_MS,
-                status: 'draft', // 'draft' | 'reviewing' | 'approved'
-                memberId: '',
-                cardFlipped: false
-            };
-        }
-
-        function evaluateJoinApproval(j) {
-            if (!j) return defaultJoinState();
-            if (j.status === 'reviewing' && j.submittedAt) {
-                const elapsed = Date.now() - Number(j.submittedAt);
-                const target = Number(j.approveAfterMs || THREE_HOURS_MS);
-                if (elapsed >= target) {
-                    j.status = 'approved';
-                    if (!j.memberId) j.memberId = generateRandomMemberId();
-                }
-            }
-            return j;
-        }
-
-        function loadJoinState() {
-            const base = defaultJoinState();
-            const saved = safeReadJson(STORAGE_JOIN_KEY, null);
-            if (!saved || typeof saved !== 'object') return base;
-            const merged = { ...base, ...saved };
-            if (!merged.generatedOtp) merged.generatedOtp = generateRandomOtp();
-            return evaluateJoinApproval(merged);
-        }
-
-        function saveJoinState(persist = true) {
-            state.join = evaluateJoinApproval(state.join);
-            if (persist) safeWriteJson(STORAGE_JOIN_KEY, state.join);
-        }
-
-        function formatRemaining3Hours(j) {
-            if (!j || j.status !== 'reviewing' || !j.submittedAt) return '03:00:00';
-            const target = Number(j.approveAfterMs || THREE_HOURS_MS);
-            const remMs = Math.max(0, target - (Date.now() - Number(j.submittedAt)));
-            const totalSec = Math.floor(remMs / 1000);
-            const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-            const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-            const s = String(totalSec % 60).padStart(2, '0');
-            return `${h}:${m}:${s}`;
-        }
-
-        const state = {
-            lang: localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar',
-            theme: localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark',
-            route: 'home',
-            homeSunSeed: 1,
-            homeSigSeed: 1,
-            programTab: 'directives',
-            homeDrawer: null,
-            sigPanel: null,
-            sigAnimSeed: 1,
-            openAccordions: { 'ios-1': true, 'and-1': true },
-            join: loadJoinState()
-        };
-
-        function t(key) {
-            const dict = I18N[state.lang] || I18N.ar;
-            return dict[key] || I18N.ar[key] || key;
-        }
-
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const txt = document.getElementById('toast-text');
-            if (!box || !txt) return;
-            txt.textContent = msg;
-            box.classList.remove('hidden');
-            box.classList.add('flex');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-                box.classList.remove('flex');
-            }, 3200);
-        }
-
-        /**
-         * =====================================================================
-         * 3. Sun Emblem & Signature SVG Builders
-         * =====================================================================
-         */
-        function buildSunStarMarkup(options = {}) {
-            const {
-                className = 'w-10 h-10',
-                animateOnce = false,
-                seed = 0,
-                strokeWidth = 3.2
-            } = options;
-
-            const rays = [];
-            for (let i = 0; i < 8; i++) {
-                const angleDeg = i * 45;
-                const animCls = animateOnce ? 'sun-draw-once' : '';
-                const styleAttr = animateOnce
-                    ? `style="--sun-dash: 180; --sun-dur: 0.85s; --sun-delay: ${(i * 0.05).toFixed(2)}s;"`
-                    : '';
-
-                if (i % 2 === 0) {
-                    rays.push(`
-                        <g transform="rotate(${angleDeg} 100 100)">
-                            <path class="${animCls}" ${styleAttr}
-                                d="M100 8 L108 66 L100 72 L92 66 Z M100 24 L104 64 L96 64 Z"
-                                fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round" />
-                        </g>
-                    `);
-                } else {
-                    rays.push(`
-                        <g transform="rotate(${angleDeg} 100 100)">
-                            <path class="${animCls}" ${styleAttr}
-                                d="M100 68 C92 56, 108 44, 98 32 C93 26, 98 20, 102 18 C99 26, 107 34, 103 46 C100 54, 106 60, 100 68 Z"
-                                fill="none" stroke="currentColor" stroke-width="${strokeWidth}" stroke-linejoin="round" stroke-linecap="round" />
-                        </g>
-                    `);
-                }
-            }
-
-            const outerStyle = animateOnce ? `style="--sun-dash: 220; --sun-dur: 0.9s; --sun-delay: 0.3s;"` : '';
-            const innerStyle = animateOnce ? `style="--sun-dash: 150; --sun-dur: 0.75s; --sun-delay: 0.48s;"` : '';
-            const ringCls = animateOnce ? 'sun-draw-once' : '';
-
-            return `
-            <svg data-sun-seed="${seed}" class="${className} select-none" viewBox="0 0 200 200" fill="none" aria-label="IRIS Sun Emblem">
-                <g>${rays.join('')}</g>
-                <circle class="${ringCls}" ${outerStyle} cx="100" cy="100" r="32" stroke="currentColor" stroke-width="${strokeWidth + 0.8}" stroke-linecap="round" />
-                <circle class="${ringCls}" ${innerStyle} cx="100" cy="100" r="22" stroke="currentColor" stroke-width="${strokeWidth * 0.85}" stroke-linecap="round" />
-            </svg>
-            `;
-        }
-
-        function renderStaticSunEmblems() {
-            const headerHost = document.getElementById('header-sun-host');
-            const sidebarHost = document.getElementById('sidebar-sun-host');
-            const footerHost = document.getElementById('footer-sun-host');
-            if (headerHost) headerHost.innerHTML = buildSunStarMarkup({ className: 'w-9 h-9', strokeWidth: 3.4 });
-            if (sidebarHost) sidebarHost.innerHTML = buildSunStarMarkup({ className: 'w-6 h-6', strokeWidth: 3.5 });
-            if (footerHost) footerHost.innerHTML = buildSunStarMarkup({ className: 'w-6 h-6', strokeWidth: 3.4 });
-        }
-
-        function buildSignatureSvgMarkup(idSuffix = 'main', animateOnce = true) {
-            const c = animateOnce ? 'sig-draw-once' : '';
-            const s1 = animateOnce ? `style="--sig-dash: 320; --sig-dur: 0.85s; --sig-delay: 0.05s;"` : '';
-            const s2 = animateOnce ? `style="--sig-dash: 260; --sig-dur: 0.8s; --sig-delay: 0.5s;"` : '';
-            const s3 = animateOnce ? `style="--sig-dash: 1150; --sig-dur: 1.25s; --sig-delay: 0.95s;"` : '';
-
-            return `
-            <svg id="iris-sig-svg-${idSuffix}" class="w-full max-w-2xl h-44 sm:h-56 mx-auto select-none text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.45)]" viewBox="0 0 900 320" fill="none" aria-label="IRIS Signature">
-                <path class="${c}" ${s1} stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"
-                    d="M362 152 A48 48 0 0 1 458 152
-                       M410 104 L410 58 L415 104
-                       M388 110 L372 82 L393 107
-                       M371 124 L344 108 L374 119
-                       M363 140 L330 134 L364 136
-                       M432 110 L448 82 L427 107
-                       M449 124 L476 108 L446 119
-                       M457 140 L490 134 L456 136" />
-                <path class="${c}" ${s2} stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"
-                    d="M398 158 C372 178, 342 204, 326 226 C352 214, 378 196, 404 182" />
-                <path class="${c}" ${s3} stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"
-                    d="M362 152 C310 156, 205 178, 198 198 C192 214, 248 214, 305 198 C355 184, 395 166, 422 162 C405 182, 386 202, 376 218 C396 206, 418 192, 436 184 C448 179, 452 192, 466 190 C482 188, 496 176, 514 180 C528 183, 536 190, 558 186 C615 176, 710 158, 795 148" />
-            </svg>
-            `;
-        }
-
-        function replaySignatureAnimation() {
-            state.sigAnimSeed += 1;
-            const host = document.getElementById('iris-signature-svg-host');
-            if (host) host.innerHTML = buildSignatureSvgMarkup('live-' + state.sigAnimSeed, true);
-        }
-
-        /**
-         * =====================================================================
-         * 4. Theme, Language, Sidebar & Router
-         * =====================================================================
-         */
-        function applyTheme() {
-            document.documentElement.setAttribute('data-theme', state.theme);
-            const moon = document.getElementById('theme-icon-moon');
-            const sun = document.getElementById('theme-icon-sun');
-            if (moon && sun) {
-                moon.classList.toggle('hidden', state.theme !== 'dark');
-                sun.classList.toggle('hidden', state.theme === 'dark');
-            }
-        }
-
-        function toggleTheme() {
-            state.theme = state.theme === 'dark' ? 'light' : 'dark';
-            localStorage.setItem('iris_v7_theme', state.theme);
-            applyTheme();
-        }
-
-        function applyLanguageDirection() {
-            const isEn = state.lang === 'en';
-            document.documentElement.lang = isEn ? 'en' : 'ar';
-            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
-
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-            };
-
-            setText('brand-title-text', t('brandName'));
-            setText('sidebar-brand', t('brandName'));
-            setText('lang-btn-label', t('langToggle'));
-            setText('sidebar-iphone-label', t('navIphone'));
-            setText('sidebar-android-label', t('navAndroid'));
-            setText('footer-motto', t('footerMotto'));
-
-            renderSidebarLinks();
-        }
-
-        function toggleLanguage() {
-            state.lang = state.lang === 'ar' ? 'en' : 'ar';
-            localStorage.setItem('iris_v7_lang', state.lang);
-            applyLanguageDirection();
-            renderPage();
-        }
-
-        function openSidebar() {
-            const overlay = document.getElementById('sidebar-overlay');
-            const panel = document.getElementById('sidebar-panel');
-            if (!overlay || !panel) return;
-            overlay.classList.remove('hidden');
-            panel.classList.remove('translate-x-full');
-            panel.setAttribute('data-open', 'true');
-        }
-
-        function closeSidebar() {
-            const overlay = document.getElementById('sidebar-overlay');
-            const panel = document.getElementById('sidebar-panel');
-            if (!overlay || !panel) return;
-            overlay.classList.add('hidden');
-            panel.classList.add('translate-x-full');
-            panel.setAttribute('data-open', 'false');
-        }
-
-        function sidebarNavigate(route) {
-            closeSidebar();
-            navigateTo(route);
-        }
-
-        function renderSidebarLinks() {
-            const nav = document.getElementById('sidebar-nav-links');
-            if (!nav) return;
-
-            state.join = evaluateJoinApproval(state.join || loadJoinState());
-            const isSubmitted = state.join && (state.join.status === 'reviewing' || state.join.status === 'approved');
-            const joinLabel = isSubmitted ? t('navProfile') : t('navJoin');
-            const arrow = state.lang === 'ar' ? '←' : '→';
-
-            const links = [
-                { id: 'home', label: t('navHome') },
-                { id: 'about', label: t('navAbout') },
-                { id: 'program', label: t('navProgram') },
-                { id: 'structure', label: t('navStructure') },
-                { id: 'media', label: t('navMedia') },
-                { id: 'legal', label: t('navLegal') },
-                { id: 'contact', label: t('navContact') },
-                { id: 'join', label: joinLabel, highlight: true }
-            ];
-
-            nav.innerHTML = links.map(item => {
-                const active = state.route === item.id;
-                return `
-                <button type="button" onclick="sidebarNavigate('${item.id}')" class="w-full text-start px-4 py-3 rounded-2xl text-sm font-extrabold flex items-center justify-between transition-all ${active ? 'btn-iris-royal shadow-sm' : item.highlight ? 'theme-surface-alt text-purple-700 dark:text-purple-200 hover:border-purple-400' : 'hover:bg-purple-600/10'}">
-                    <span>${item.label}</span>
-                    <span class="text-xs opacity-75">${arrow}</span>
-                </button>
-                `;
-            }).join('');
-        }
-
-        function navigateTo(route) {
-            state.route = route;
-            if (route === 'home') {
-                state.homeSunSeed += 1;
-                state.homeSigSeed += 1;
-            }
-            renderSidebarLinks();
-            renderPage();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderPage() {
-            const root = document.getElementById('main-content');
-            if (!root) return;
-
-            if (joinTimerInterval) {
-                clearInterval(joinTimerInterval);
-                joinTimerInterval = null;
-            }
-
-            switch (state.route) {
-                case 'home':
-                    root.innerHTML = renderHomePage();
-                    break;
-                case 'about':
-                    root.innerHTML = renderAboutPage();
-                    break;
-                case 'program':
-                    root.innerHTML = renderNationalProgramPage();
-                    break;
-                case 'structure':
-                    root.innerHTML = renderStructurePage();
-                    break;
-                case 'media':
-                    root.innerHTML = renderMediaCenterPage();
-                    break;
-                case 'legal':
-                    root.innerHTML = renderLegalPage();
-                    break;
-                case 'contact':
-                    root.innerHTML = renderContactPage();
-                    break;
-                case 'join':
-                    root.innerHTML = renderJoinProfilePage();
-                    startJoinCountdownWatcher();
-                    break;
-                case 'iphone-install':
-                    root.innerHTML = renderInstallPage('iphone');
-                    break;
-                case 'android-install':
-                    root.innerHTML = renderInstallPage('android');
-                    break;
-                default:
-                    root.innerHTML = renderHomePage();
-            }
-        }
-
-        /**
-         * =====================================================================
-         * 5. Page Renderers
-         * =====================================================================
-         */
-        function renderHomePage() {
-            state.join = evaluateJoinApproval(state.join || loadJoinState());
-            const isSubmitted = state.join && (state.join.status === 'reviewing' || state.join.status === 'approved');
-            const joinBtnText = isSubmitted ? t('navProfile') : t('navJoin');
-            const isDirOpen = state.homeDrawer === 'directives';
-            const isFaqOpen = state.homeDrawer === 'faq';
-
-            return `
-            <section class="hero-backdrop pt-8 pb-10">
-                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-view">
-                    <div class="flex flex-col items-center justify-center mb-6">
-                        <div class="iris-hero-sun-stage">
-                            <span class="iris-hero-orbit" aria-hidden="true">
-                                <span class="iris-celestial iris-celestial-sun"></span>
-                                <span class="iris-celestial iris-celestial-moon"></span>
-                            </span>
-                            <span class="iris-hero-halo" aria-hidden="true"></span>
-                            ${buildSunStarMarkup({
-                                className: 'iris-hero-emblem w-48 h-48 sm:w-60 sm:h-60 text-purple-800 dark:text-white',
-                                animateOnce: true,
-                                seed: state.homeSunSeed,
-                                strokeWidth: 3.1
-                            })}
-                        </div>
-                        <span class="mt-3 px-4 py-1.5 rounded-full theme-surface-alt text-xs sm:text-sm font-extrabold text-purple-700 dark:text-purple-200">
-                            ${t('heroMotto')}
-                        </span>
-                    </div>
-
-                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight mb-3">${t('brandName')}</h1>
-                    <p class="text-sm sm:text-lg text-sec max-w-2xl mx-auto leading-relaxed mb-6">${t('heroDesc')}</p>
-
-                    <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
-                        <button type="button" onclick="navigateTo('join')" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
-                            ${joinBtnText}
-                        </button>
-                        <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-2xl theme-surface hover:border-purple-400 text-sm font-bold text-sec">
-                            ${t('navDiscover')}
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto">
-                        <button id="home-icon-faq" type="button" onclick="toggleHomeDrawer('faq')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isFaqOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
-                                <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <span class="text-xs sm:text-lg font-black block leading-tight">${t('navFaq')}</span>
-                                <span class="text-[10px] sm:text-xs text-mut mt-0.5 block">15 سؤالاً وجواباً</span>
-                            </div>
-                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-purple-700 dark:text-purple-200">${isFaqOpen ? '▲' : '▼'}</span>
-                        </button>
-
-                        <button id="home-icon-directives" type="button" onclick="toggleHomeDrawer('directives')" class="w-full rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-3.5 sm:p-6 flex flex-col items-center justify-center text-center gap-2 transition-all ${isDirOpen ? 'ring-2 ring-purple-400' : ''}">
-                            <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl theme-surface-alt flex items-center justify-center text-purple-700 dark:text-purple-200">
-                                <svg class="w-5 h-5 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                                </svg>
-                            </div>
-                            <div>
-                                <span class="text-xs sm:text-lg font-black block leading-tight">${t('navDirectives')}</span>
-                                <span class="text-[10px] sm:text-xs text-mut mt-0.5 block">15 توجيهاً فكرياً</span>
-                            </div>
-                            <span data-drawer-indicator class="text-[10px] sm:text-xs font-bold text-purple-700 dark:text-purple-200">${isDirOpen ? '▲' : '▼'}</span>
-                        </button>
-                    </div>
-
-                    <!-- Collapsible FAQ Drawer -->
-                    <div id="collapse-home-faq" class="sandana-collapse ${isFaqOpen ? 'open' : ''} mt-4 text-start">
-                        <div class="sandana-collapse-inner">
-                            <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
-                                <div class="flex items-center justify-between border-b border-thm pb-3 mb-2">
-                                    <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">${t('navFaq')}</h2>
-                                    <button type="button" onclick="toggleHomeDrawer('faq')" class="text-xs font-bold text-mut hover:text-purple-500">إغلاق ✕</button>
-                                </div>
-                                ${FAQS_15.flatMap(g => g.items).map(item => {
-                                    const key = 'hfaq-' + item.n;
-                                    const open = Boolean(state.openAccordions[key]);
-                                    return `
-                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                        <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
-                                            <span class="text-xs sm:text-sm font-extrabold">${item.n}) ${item.q}</span>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                        </button>
-                                        <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                            <div class="sandana-collapse-inner">
-                                                <p class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${item.a}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Collapsible Directives Drawer -->
-                    <div id="collapse-home-directives" class="sandana-collapse ${isDirOpen ? 'open' : ''} mt-4 text-start">
-                        <div class="sandana-collapse-inner">
-                            <div class="theme-surface rounded-3xl p-5 sm:p-6 space-y-2.5">
-                                <div class="flex items-center justify-between border-b border-thm pb-3 mb-2">
-                                    <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">${t('navDirectives')}</h2>
-                                    <button type="button" onclick="toggleHomeDrawer('directives')" class="text-xs font-bold text-mut hover:text-purple-500">إغلاق ✕</button>
-                                </div>
-                                ${DIRECTIVES_15.flatMap(g => g.items).map(item => {
-                                    const key = 'hdir-' + item.n;
-                                    const open = Boolean(state.openAccordions[key]);
-                                    return `
-                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                        <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
-                                            <span class="text-xs sm:text-sm font-extrabold">توجيه (${item.n}) — ${item.title}</span>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                        </button>
-                                        <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                            <div class="sandana-collapse-inner">
-                                                <p class="px-4 pb-3.5 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${item.body}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Signature Stage -->
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
-                <div class="theme-surface rounded-3xl overflow-hidden">
-                    <div class="iris-signature-stage p-6 sm:p-10 text-center">
-                        <div id="iris-signature-svg-host">
-                            ${buildSignatureSvgMarkup('home-' + state.homeSigSeed, true)}
-                        </div>
-
-                        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 relative z-10">
-                            <button type="button" onclick="replaySignatureAnimation()" class="px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('replaySigBtn')}
-                            </button>
-                            <button type="button" onclick="toggleSignaturePanel('steps')" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'steps' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('sigStepsBtn')}
-                            </button>
-                            <button type="button" onclick="triggerFounderSignature()" class="px-4 py-2.5 rounded-2xl ${state.sigPanel === 'founder' ? 'bg-white text-purple-950' : 'bg-white/15 hover:bg-white/25 text-white border border-white/30'} text-xs sm:text-sm font-extrabold transition-all">
-                                ${t('founderSigBtn')}
-                            </button>
-                        </div>
-                    </div>
-
-                    ${state.sigPanel === 'steps' ? `
-                    <div class="p-6 sm:p-7 border-t border-thm space-y-3 animate-view">
-                        <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200 mb-2">${t('sigStepsBtn')}</h3>
-                        ${SIGNATURE_STEPS_3.map(st => `
-                            <div class="p-4 rounded-2xl theme-surface-alt flex items-start gap-3.5">
-                                <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${st.step}</span>
-                                <div>
-                                    <h4 class="text-sm font-extrabold">${st.title}</h4>
-                                    <p class="text-xs sm:text-sm text-sec leading-relaxed mt-1">${st.detail}</p>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                    ` : ''}
-
-                    ${state.sigPanel === 'founder' ? `
-                    <div class="p-6 sm:p-7 border-t border-thm animate-view">
-                        <div class="p-5 rounded-2xl theme-surface-alt flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <div class="text-center sm:text-start">
-                                <span class="text-xs font-extrabold text-purple-700 dark:text-purple-200">${t('founderSigBtn')}</span>
-                                <h3 class="text-xl font-black mt-0.5">${escapeAttr(t('founderName'))}</h3>
-                                <p class="text-xs text-sec mt-1">المؤسس — رئيس المجلس الوطني</p>
-                            </div>
-                            <button type="button" onclick="replaySignatureAnimation()" class="btn-iris-royal px-5 py-2.5 rounded-2xl text-xs font-extrabold">
-                                ${t('replaySigBtn')}
-                            </button>
-                        </div>
-                    </div>
-                    ` : ''}
-                </div>
-            </section>
-            `;
-        }
-
-        function toggleAccordion(key, btnEl) {
-            const isOpen = !Boolean(state.openAccordions[key]);
-            state.openAccordions[key] = isOpen;
-            const collapseEl = document.getElementById('collapse-' + key);
-            if (collapseEl) collapseEl.classList.toggle('open', isOpen);
-            if (btnEl) {
-                const arrow = btnEl.querySelector('[data-accordion-arrow]');
-                if (arrow) arrow.textContent = isOpen ? '▲' : '▼';
-            }
-        }
-
-        function toggleHomeDrawer(drawerKey) {
-            state.homeDrawer = state.homeDrawer === drawerKey ? null : drawerKey;
-            const dirCollapse = document.getElementById('collapse-home-directives');
-            const faqCollapse = document.getElementById('collapse-home-faq');
-            const dirBtn = document.getElementById('home-icon-directives');
-            const faqBtn = document.getElementById('home-icon-faq');
-
+<!-- ... existing code ... -->
             const isDirOpen = state.homeDrawer === 'directives';
             const isFaqOpen = state.homeDrawer === 'faq';
 
@@ -1202,763 +8,235 @@
             if (dirBtn) {
                 dirBtn.classList.toggle('ring-2', isDirOpen);
                 dirBtn.classList.toggle('ring-purple-400', isDirOpen);
-                const ind = dirBtn.querySelector('[data-drawer-indicator]');
-                if (ind) ind.textContent = isDirOpen ? '▲' : '▼';
+                const indicator = dirBtn.querySelector('[data-drawer-indicator]');
+                if (indicator) indicator.textContent = isDirOpen ? '▲' : '▼';
             }
+
             if (faqBtn) {
                 faqBtn.classList.toggle('ring-2', isFaqOpen);
                 faqBtn.classList.toggle('ring-purple-400', isFaqOpen);
-                const ind = faqBtn.querySelector('[data-drawer-indicator]');
-                if (ind) ind.textContent = isFaqOpen ? '▲' : '▼';
+                const indicator = faqBtn.querySelector('[data-drawer-indicator]');
+                if (indicator) indicator.textContent = isFaqOpen ? '▲' : '▼';
             }
+        }
+
+        function startMediaAutoSlide() {
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => {
+                if (state.route === 'home' && state.mediaList.length > 1) {
+                    state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
+                    scheduleRender();
+                }
+            }, 6500);
+        }
+
+        function nextSlide() {
+            if (!state.mediaList.length) return;
+            state.slideIndex = (state.slideIndex + 1) % state.mediaList.length;
+            scheduleRender();
+        }
+
+        function prevSlide() {
+            if (!state.mediaList.length) return;
+            state.slideIndex = (state.slideIndex - 1 + state.mediaList.length) % state.mediaList.length;
+            scheduleRender();
+        }
+
+        function goToSlide(idx) {
+            state.slideIndex = idx;
+            scheduleRender();
         }
 
         function toggleSignaturePanel(panelName) {
             state.sigPanel = state.sigPanel === panelName ? null : panelName;
-            renderPage();
+            scheduleRender();
         }
 
         function triggerFounderSignature() {
             state.sigPanel = 'founder';
-            renderPage();
+            scheduleRender();
             setTimeout(() => {
                 replaySignatureAnimation();
-                showToast(t('founderSigBtn') + ': ' + t('founderName'));
+                showToast(t('founderSigBtn') + ': ' + (state.structure.founder.name || t('founderName')));
             }, 30);
-        }
-
-        function renderAboutPage() {
-            const isDiscoverOpen = Boolean(state.openAccordions['comb-discover']);
-            const isAboutOpen = Boolean(state.openAccordions['comb-about']);
-
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 animate-view">
-                <div class="theme-surface rounded-3xl p-6 sm:p-8 text-center">
-                    <div class="flex justify-center mb-3">
-                        ${buildSunStarMarkup({ className: 'w-16 h-16 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 })}
-                    </div>
-                    <h1 class="text-2xl sm:text-4xl font-black">تعرف على الحركة ومن نحن</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-2xl mx-auto leading-relaxed">
-                        اضغط على أي من القسمين لاستعراض الركائز الأربع أو محاور من نحن.
-                    </p>
-                </div>
-
-                <div class="theme-surface rounded-3xl overflow-hidden">
-                    <button type="button" onclick="toggleAccordion('comb-discover', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block">الركائز الأربع</span>
-                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">تعرف على الحركة</h2>
-                        </div>
-                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">${isDiscoverOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
-                    </button>
-                    <div id="collapse-comb-discover" class="sandana-collapse ${isDiscoverOpen ? 'open' : ''}">
-                        <div class="sandana-collapse-inner">
-                            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-thm space-y-3">
-                                ${IRIS_PILLARS.map(p => {
-                                    const pKey = 'pillar-' + p.id;
-                                    const pOpen = Boolean(state.openAccordions[pKey]);
-                                    return `
-                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                        <button type="button" onclick="toggleAccordion('${pKey}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
-                                            <div>
-                                                <h3 class="text-base sm:text-lg font-black text-purple-700 dark:text-purple-200">${p.title}</h3>
-                                                <p class="text-xs font-bold text-mut mt-0.5">${p.hint}</p>
-                                            </div>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${pOpen ? '▲' : '▼'}</span>
-                                        </button>
-                                        <div id="collapse-${pKey}" class="sandana-collapse ${pOpen ? 'open' : ''}">
-                                            <div class="sandana-collapse-inner">
-                                                <p class="px-4 pb-4 pt-2.5 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${p.body}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="theme-surface rounded-3xl overflow-hidden">
-                    <button type="button" onclick="toggleAccordion('comb-about', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                        <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300 block">تأسست في 3 تشرين الأول 2026 • حركة شبابية وطنية مستقلة</span>
-                            <h2 class="text-xl sm:text-2xl font-black mt-0.5">من نحن</h2>
-                        </div>
-                        <span data-accordion-arrow class="px-3.5 py-1.5 rounded-xl theme-surface-alt text-xs font-extrabold text-purple-700 dark:text-purple-200 shrink-0">${isAboutOpen ? 'إغلاق ▲' : 'فتح ▼'}</span>
-                    </button>
-                    <div id="collapse-comb-about" class="sandana-collapse ${isAboutOpen ? 'open' : ''}">
-                        <div class="sandana-collapse-inner">
-                            <div class="px-5 sm:px-6 pb-6 pt-3 border-t border-thm space-y-3">
-                                ${WHO_IS_IRIS.map(item => {
-                                    const aKey = 'about-' + item.id;
-                                    const aOpen = Boolean(state.openAccordions[aKey]);
-                                    return `
-                                    <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                        <button type="button" onclick="toggleAccordion('${aKey}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
-                                            <h3 class="text-sm sm:text-base font-black text-purple-700 dark:text-purple-200">${item.title}</h3>
-                                            <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${aOpen ? '▲' : '▼'}</span>
-                                        </button>
-                                        <div id="collapse-${aKey}" class="sandana-collapse ${aOpen ? 'open' : ''}">
-                                            <div class="sandana-collapse-inner">
-                                                <p class="px-4 pb-4 pt-2.5 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${item.body}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function renderNationalProgramPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div>
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">الرؤية والأجوبة</span>
-                    <h1 class="text-3xl sm:text-4xl font-black mt-1">البرنامج الوطني</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-1">اختر بين التوجيهات الفكرية (15 توجيهاً) والأسئلة الشائعة (15 سؤالاً)</p>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <button type="button" onclick="state.programTab = 'directives'; renderPage();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'directives' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-400'}">
-                        <h2 class="text-lg font-black">التوجيهات الفكرية</h2>
-                        <p class="text-xs opacity-85 mt-1">اكتشف رؤيتنا وأفكارنا (15 توجيهاً)</p>
-                    </button>
-                    <button type="button" onclick="state.programTab = 'faq'; renderPage();" class="p-5 rounded-3xl text-start transition-all ${state.programTab === 'faq' ? 'btn-iris-royal shadow-lg' : 'theme-surface hover:border-purple-400'}">
-                        <h2 class="text-lg font-black">الأسئلة الشائعة</h2>
-                        <p class="text-xs opacity-85 mt-1">إجابات واضحة عن الأسئلة الشائعة (15 سؤالاً)</p>
-                    </button>
-                </div>
-
-                ${state.programTab === 'directives' ? `
-                <div class="space-y-6">
-                    ${DIRECTIVES_15.map((grp, gIdx) => `
-                        <div class="theme-surface rounded-3xl p-6 space-y-3">
-                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-200 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
-                            ${grp.items.map(it => {
-                                const key = 'pdir-' + gIdx + '-' + it.n;
-                                const open = Boolean(state.openAccordions[key]);
-                                return `
-                                <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
-                                        <span class="text-xs sm:text-sm font-extrabold">توجيه (${it.n}) — ${it.title}</span>
-                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                    </button>
-                                    <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                        <div class="sandana-collapse-inner">
-                                            <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.body}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `).join('')}
-                </div>
-                ` : `
-                <div class="space-y-6">
-                    ${FAQS_15.map(grp => `
-                        <div class="theme-surface rounded-3xl p-6 space-y-3">
-                            <span class="inline-block text-xs font-extrabold text-purple-700 dark:text-purple-200 bg-purple-600/15 px-3.5 py-1 rounded-xl mb-1">${grp.group}</span>
-                            ${grp.items.map(it => {
-                                const key = 'pfaq-' + it.n;
-                                const open = Boolean(state.openAccordions[key]);
-                                return `
-                                <div class="rounded-2xl theme-surface-alt overflow-hidden">
-                                    <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-start">
-                                        <span class="text-xs sm:text-sm font-extrabold">${it.n}) ${it.q}</span>
-                                        <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs shrink-0">${open ? '▲' : '▼'}</span>
-                                    </button>
-                                    <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                        <div class="sandana-collapse-inner">
-                                            <p class="px-4 pb-4 pt-2 text-xs sm:text-sm text-sec leading-relaxed border-t border-thm">${it.a}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `).join('')}
-                </div>
-                `}
-            </section>
-            `;
-        }
-
-        function renderStructurePage() {
-            return `
-            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center space-y-4">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • STRUCTURE</span>
-                    <h1 class="text-2xl sm:text-4xl font-black">هيكلة الحركة في ملف مستقل</h1>
-                    <p class="text-sm text-sec max-w-2xl mx-auto leading-relaxed">
-                        تم فصل كود هيكلة الحركة إلى ملف مستقل باسم <strong class="text-purple-700 dark:text-purple-200">structure.html</strong>.
-                    </p>
-                    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                        <a href="./structure.html" class="btn-iris-royal px-6 py-3 rounded-2xl text-sm font-extrabold inline-block">فتح صفحة هيكلة الحركة</a>
-                        <button type="button" onclick="navigateTo('home')" class="px-5 py-3 rounded-2xl theme-surface-alt text-sm font-bold text-sec hover:border-purple-400">العودة إلى الرئيسية</button>
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function renderMediaCenterPage() {
-            return `
-            <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center space-y-4">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • MEDIA CENTER</span>
-                    <h1 class="text-2xl sm:text-4xl font-black">المركز الإعلامي في ملف مستقل</h1>
-                    <p class="text-sm text-sec max-w-2xl mx-auto leading-relaxed">
-                        تم فصل كود المركز الإعلامي إلى ملف مستقل باسم <strong class="text-purple-700 dark:text-purple-200">iris-media-center.html</strong>.
-                    </p>
-                    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-                        <a href="./iris-media-center.html" class="btn-iris-royal px-6 py-3 rounded-2xl text-sm font-extrabold inline-block">فتح صفحة المركز الإعلامي</a>
-                        <button type="button" onclick="navigateTo('home')" class="px-5 py-3 rounded-2xl theme-surface-alt text-sm font-bold text-sec hover:border-purple-400">العودة إلى الرئيسية</button>
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function renderLegalPage() {
-            return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-10 text-center">
-                    <h1 class="text-3xl sm:text-5xl font-black">الدليل القانوني للحركة</h1>
-                    <p class="text-sm sm:text-lg text-purple-700 dark:text-purple-300 font-bold mt-4 max-w-3xl mx-auto leading-relaxed">
-                        "الدليل القانوني للحرية تعبير وصون الكرامة الوطنية في ظل القانون والدستور العراقي"
-                    </p>
-                    <div class="mt-6 pt-5 border-t border-thm flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-xs sm:text-sm">
-                        <div><span class="text-mut">إعداد: </span><strong class="text-purple-700 dark:text-purple-200">علي صفاء غني</strong></div>
-                        <div><span class="text-mut">المستشار القانوني: </span><strong class="text-purple-700 dark:text-purple-200">جعفر كرار البحراني</strong></div>
-                    </div>
-                </div>
-
-                <div class="space-y-4">
-                    ${LEGAL_7.map(item => {
-                        const key = 'legal-' + item.num;
-                        const open = Boolean(state.openAccordions[key]);
-                        return `
-                        <div class="theme-surface rounded-3xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                                <div class="space-y-1">
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2.5 py-0.5 rounded-lg bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-black">محور ${item.num}</span>
-                                        <span class="text-xs text-mut font-semibold">${item.lawRef}</span>
-                                    </div>
-                                    <h2 class="text-lg font-black">${item.title}</h2>
-                                    <p class="text-xs sm:text-sm text-sec">${item.summary}</p>
-                                </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${open ? '▲' : '▼'}</span>
-                            </button>
-                            <div id="collapse-${key}" class="sandana-collapse ${open ? 'open' : ''}">
-                                <div class="sandana-collapse-inner">
-                                    <p class="px-6 pb-6 pt-3 text-sm text-sec leading-loose border-t border-thm">${item.detail}</p>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }).join('')}
-                </div>
-            </section>
-            `;
-        }
-
-        function renderContactPage() {
-            return `
-            <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 space-y-4">
-                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • CONTACT</span>
-                    <h1 class="text-3xl font-black">${t('navContact')}</h1>
-                    <p class="text-sm text-sec leading-loose">ستُدرج هنا قنوات التواصل الرسمية بعد اعتمادها والتحقق منها.</p>
-                    <div class="rounded-2xl border border-dashed border-purple-400/50 theme-surface-alt p-5">
-                        <p class="font-black text-sm">لا توجد حالياً قناة تواصل عامة موثقة ومربوطة بالموقع.</p>
-                        <p class="text-xs text-sec mt-2 leading-relaxed">يمكنك التوجه إلى صفحة الانضمام لتجربة استمارة الانضمام بثلاث خطوات ومعاينة ملفك الشخصي.</p>
-                    </div>
-                </div>
-            </section>
-            `;
-        }
-
-        function renderInstallPage(platform) {
-            const isIphone = platform === 'iphone';
-            const steps = isIphone ? IPHONE_STEPS_3 : ANDROID_STEPS_3;
-            const prefix = isIphone ? 'ios' : 'and';
-            const title = isIphone ? t('navIphone') : t('navAndroid');
-            const phoneAppName = state.lang === 'en' ? 'Iris' : 'إيرس';
-
-            return `
-            <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
-                <div class="theme-surface rounded-3xl p-7 sm:p-9 text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl theme-surface-alt text-purple-700 dark:text-purple-200 flex items-center justify-center mb-4">
-                        ${buildSunStarMarkup({ className: 'w-11 h-11', strokeWidth: 3.3 })}
-                    </div>
-                    <span class="inline-block px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold mb-2">
-                        اسم التطبيق على الهاتف: ${phoneAppName}
-                    </span>
-                    <h1 class="text-2xl sm:text-4xl font-black">${title}</h1>
-                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-xl mx-auto leading-relaxed">
-                        أضف التطبيق إلى الشاشة الرئيسية ليظهر باسم <strong>"${phoneAppName}"</strong>:
-                    </p>
-                </div>
-
-                <div class="space-y-3.5">
-                    ${steps.map(item => {
-                        const key = prefix + '-' + item.step;
-                        const isOpen = Boolean(state.openAccordions[key]);
-                        return `
-                        <div class="theme-surface rounded-2xl overflow-hidden">
-                            <button type="button" onclick="toggleAccordion('${key}', this)" class="w-full px-5 py-4 flex items-center justify-between gap-4 text-start hover:bg-purple-600/5 transition-colors">
-                                <div class="flex items-center gap-3">
-                                    <span class="w-8 h-8 rounded-xl btn-iris-royal text-xs font-black flex items-center justify-center shrink-0">${item.step}</span>
-                                    <h2 class="text-sm sm:text-base font-extrabold">${item.title}</h2>
-                                </div>
-                                <span data-accordion-arrow class="text-purple-700 dark:text-purple-200 text-xs font-bold shrink-0">${isOpen ? '▲' : '▼'}</span>
-                            </button>
-                            <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
-                                <div class="sandana-collapse-inner">
-                                    <p class="px-5 pb-5 pt-2.5 text-sm text-sec leading-loose border-t border-thm">${item.detail}</p>
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                    }).join('')}
-                </div>
-            </section>
-            `;
         }
 
         /**
          * =====================================================================
-         * 6. Three-Step Join Form, RAF Live Preview & 3-Hour Profile Flow
+         * 7. Secondary Pages: About, Discover, Media Center, Structure, Legal, Program
          * =====================================================================
          */
-        function scheduleJoinLivePreview() {
-            if (joinPreviewRaf !== null) return;
-            joinPreviewRaf = requestAnimationFrame(() => {
-                joinPreviewRaf = null;
-                updateJoinLivePreviewDom();
-            });
-        }
+        const ABOUT_SANDANA_FIRST_GROUP = [
+            {
+                id: 'mithaq-babylon',
+                badge: 'سندالة 01 • ميثاق العدل والنظام',
+                title: 'الميثاق',
+                subtitle: 'ميثاق الشرف والالتزام المستلهم من شرائع الرافدين والعدل البابلي',
+                body: `في أرض بابل التي خطّت أولى شرائع النظام والعدالة على الحجر والطين، لم يكن الميثاق مجرّد حبر على ورق أو وعوداً عابرة، بل عهداً مقدساً يربط الإنسان بضميره وبالمجتمع الذي يحميه ويصون كرامته. في حركة إيرس الوطنية، يُمثّل الميثاق العقد الأخلاقي والوطني الذي يجمع أبناء الحركة على الصدق، ونقاء القرار، واحترام القانون، وتغليب المصلحة العراقية العليا على كل اعتبار ضيّق.
 
-        function updateJoinLivePreviewDom() {
-            const j = state.join;
-            const setText = (id, val) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-            };
-            setText('jprev-name', (j.fullName || '').trim() || 'الاسم الثلاثي يظهر هنا');
-            setText('jprev-loc', [j.governorate, j.district, j.landmark].filter(Boolean).join(' • ') || 'المحافظة والمنطقة وأقرب نقطة دالة');
-            setText('jprev-birth', [j.birthDay, j.birthMonth, j.birthYear].filter(Boolean).join('/') || 'يوم / شهر / سنة');
-            setText('jprev-phone', (j.phone || '').trim() || 'رقم الهاتف');
-            setText('jprev-spec', (j.specialty || '').trim() || 'الاختصاص');
-            setText('jprev-email', (j.email || '').trim() || 'البريد الإلكتروني');
-            setText('jprev-pass', j.password ? '•••••••• (مُدخل)' : 'غير مُدخل');
-            setText('jprev-reason', (j.reason || '').trim() || 'سبب الرغبة بالانضمام يظهر هنا مباشرة...');
-            setText('jprev-step', `الخطوة ${j.step || 1} من 3`);
-        }
+إن روح الميثاق في تراثنا العراقي العريق تعني أن القوة الحقيقية تكمن في العدل، وأن الحرية لا تستقيم من دون نظام يحميها، وأن التزام الفرد تجاه جماعته ووطنه هو مقياس النضج والمسؤولية. لذلك جاء ميثاقنا ليكون بوصلة ثابتة تصون المسيرة من الانحراف، وتجعل الكلمة أمانة، والموقف مسؤولية، والعمل العام خدمة خالصة لأبناء الرافدين.`
+            },
+            {
+                id: 'ard-al-sawad',
+                badge: 'سندالة 02 • أرض السواد والخيرات',
+                title: 'الأرض',
+                subtitle: 'أرض الرافدين؛ دجلة والفرات، والسواد الخصيب، والذاكرة التي لا تموت',
+                body: `الأرض في وعي العراقي ليست مجرد مساحة جغرافية أو حدوداً مرسومة؛ إنها «السواد» الذي أنبت الحضارة، واحتضن القرى الأولى، وسقى شجرة المعرفة بماء دجلة والفرات. حين نتحدث عن الأرض في حركة إيرس الوطنية، فإننا نتحدث عن ترابٍ شهد قيام المدن، وبناء الزقورات، وكتابة أولى الملاحم والقصائد، وعن أمٍّ صبورة احتملت تعاقب الفصول والعصور وبقيت معطاءً رغم كل العواصف.
 
-        function onJoinFieldInput(field, value) {
-            if (!state.join) state.join = defaultJoinState();
-            state.join[field] = value;
-            scheduleJoinLivePreview();
-        }
+حماية الأرض في رؤيتنا تعني صون المياه والتربة والبيئة، والوفاء للقرية والمدينة والبادية والهور، والعمل على أن تبقى أرض العراق مصدر حياة وازدهار وكرامة لأهلها جميعاً، لا ساحة صراع ولا حقلاً للإهمال.`
+            },
+            {
+                id: 'sama-aya',
+                badge: 'سندالة 03 • سماء الضياء والفلك',
+                title: 'السماء',
+                subtitle: 'سماء بابل والرافدين؛ مرصد النجوم، وضياء الشمس، ورمز السموّ والصفاء',
+                body: `منذ فجر التاريخ، نظر العراقيون إلى السماء بعين العقل والدهشة معاً؛ ففي سماء وادي الرافدين رُصدت الكواكب، وضُبطت مواقيت الفصول، ونُسجت الأساطير التي ربطت النور بالحق، والضياء بالبصيرة. وفي تقاليد بابل العريقة، حضرت «آيا» سيدة الشمس والضياء بوصفها رمزاً للنور الذي يكشف الظلمات ويُقيم التوازن بين الحق والعدل.
 
-        function goToJoinStep(targetStep) {
-            if (!state.join) state.join = defaultJoinState();
-            const j = state.join;
+السماء في فكر حركة إيرس الوطنية هي أفق الطموح الذي لا تحدّه القيود، ورمز الصفاء الفكري والسموّ الأخلاقي؛ نرفع إليها رؤيتنا لنستلهم منها اتساع الأفق، ونقاء المقصد، والإيمان بأن الفجر يولد دائماً من رحم الليل مهما طال.`
+            },
+            {
+                id: 'sulala-rafidaya',
+                badge: 'سندالة 04 • السلالة الحضارية والإنسانية',
+                title: 'السلالة',
+                subtitle: 'امتداد الأجيال في بلاد النهرين؛ ورثة الحكمة والبناء والصمود',
+                body: `السلالة في منظورنا الوطني والحضاري هي سلسلة الأجيال المتصلة التي حملت مشعل الحياة في هذه الأرض منذ آلاف السنين؛ من بناة أور وبابل ونينوى وأكد وسومر، وصولاً إلى كل عراقي وعراقية يكتبون اليوم فصلاً جديداً من الصمود والأمل. إنها سلالة الإبداع التي علّمت العالم الكتابة والحساب والقانون والفن، وسلالة الصبر التي لم تنكسر أمام المحن.
 
-            if (targetStep === 2) {
-                if (!j.fullName.trim() || !j.governorate.trim() || !j.birthDay || !j.birthMonth || !j.birthYear || !j.district.trim() || !j.landmark.trim() || !j.phone.trim() || !j.specialty.trim() || !j.reason.trim()) {
-                    showToast('يرجى إكمال جميع حقول الخطوة الأولى أولاً');
-                    return;
-                }
+انتماؤنا لهذه السلالة لا يبعث على الغرور الفارغ، بل يحمّلنا أمانة ثقيلة ومشرّفة: أن نكون امتداداً يليق بأسلافنا، وأن نترك للأجيال القادمة إرثاً من الوعي والكرامة والحرية لا يقل شموخاً عما ورثناه من عمق التاريخ.`
             }
+        ];
 
-            if (targetStep === 3) {
-                if (!j.email.trim() || !j.password.trim()) {
-                    showToast('يرجى إدخال البريد الإلكتروني ورمز السر أولاً');
-                    return;
-                }
-                if (!j.generatedOtp) j.generatedOtp = generateRandomOtp();
+        const ABOUT_SANDANA_SECOND_GROUP = [
+            {
+                id: 'watan-jami',
+                badge: 'سندالة 05 • الهوية الجامعة',
+                title: 'الوطن',
+                subtitle: 'العراق؛ البيت الجامع، والسيادة الكاملة، والكرامة المصانة لكل أبنائه',
+                body: `الوطن هو العراق بكل تنوّعه وثرائه، من أقصى شماله الجبلي إلى أقصى جنوبه المائي، ومن صحرائه الغربية إلى سهوله الممتدة. في حركة إيرس الوطنية، يُعدّ الوطن المظلة الجامعة التي تتساوى تحتها الحقوق والواجبات، والغاية الأسمى التي تسمو فوق كل المصالح الفئوية أو الحسابات الضيقة.
+
+العمل من أجل الوطن يعني بناء دولة قوية عادلة، وصون السيادة الوطنية، وتنمية الإنسان العراقي تعليماً وصحةً وعملاً، ليشعر كل مواطن أن هذا البلد بيته الآمن ومستقبله المشرق.`
+            },
+            {
+                id: 'aqida-wataniya',
+                badge: 'سندالة 06 • الإيمان والقيم',
+                title: 'العقيدة',
+                subtitle: 'ثبات المبادئ، وإيمان العقل والضمير بقيم العدالة والحرية والكرامة',
+                body: `العقيدة في مسيرتنا هي القناعة الراسخة التي لا تتزعزع بأن الإنسان خُلق حراً كريماً، وأن النهضة لا تُبنى بالصدفة بل بإرادة واعية وقيم راسخة. نؤمن بالعدالة، وبسيادة القانون، وبقيمة العمل، وبأن الكلمة الصادقة والموقف النزيه هما أساس كل إصلاح حقيقي.
+
+إنها عقيدة وطنية وإنسانية وأخلاقية تجمع ولا تفرّق، وتمنح العضو في الحركة صلابةً في مواجهة التحديات، ورحمةً وتواضعاً في خدمة الناس، وثباتاً على المبادئ مهما تغيرت الظروف.`
+            },
+            {
+                id: 'man-nahnu-iris',
+                badge: 'سندالة 07 • هويتنا وكياننا',
+                title: 'من نحن',
+                subtitle: 'حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026',
+                body: `نحن حركة إيرس الوطنية؛ حركة شبابية وطنية مستقلة تأسست في 3 تشرين الأول 2026، تضم شباباً ومواطنين عراقيين مؤمنين بقدرة جيلهم على الإسهام في نهضة فكرية ومدنية رافدية تُعيد للعمل الوطني روحه الأصيلة ومنهجه المسؤول.
+
+نحن لسنا مجرد تجمع عابر أو صوت موسمي، بل مبادرة منظمة تعتمد على وعي شبابها، واستقلال قرارها، واحترام التعددية، والعمل السلمي الجاد لبناء واقع أفضل يليق بالعراقيين.`
+            },
+            {
+                id: 'limadha-taassasat',
+                badge: 'سندالة 08 • الباعث والغاية',
+                title: 'لماذا تأسست حركة إيرس الوطنية',
+                subtitle: 'الاستجابة لنداء البناء، وتنظيم طاقات الشباب، وصناعة بديل وعيٍ مسؤول',
+                body: `تأسست حركة إيرس الوطنية استجابةً لحاجة حقيقية إلى إطار وطني شبابي مستقل يجمع الطاقات الفاعلة والمفكرة، ويحوّل الحماس الوطني والغيرة على العراق إلى برامج ومبادرات عملية مسؤولة.
+
+لقد أردنا فضاءً يحترم العقل، ويُعلي شأن الكفاءة والنزاهة، ويعزز ثقافة المشاركة الإيجابية وبناء المؤسسات، ليشارك الشباب العراقي بفاعلية في صياغة مستقبل بلدهم بثقة ووعي.`
+            },
+            {
+                id: 'bimadha-numin',
+                badge: 'سندالة 09 • مرتكزات الإيمان بالعمل',
+                title: 'بماذا نؤمن',
+                subtitle: 'نؤمن بالعراق، وبشبابه، وبالاستقلال، وبالعمل السلمي، وبأن الحرية إرث',
+                body: `نؤمن بأن العراق يمتلك من الطاقات البشرية والرمزية والحضارية ما يجعله قادراً على النهوض والريادة متى ما توفرت الإرادة والوعي وحسن الإدارة. ونؤمن بأن الشباب هم صُنّاع التغيير الحقيقي وأمل الحاضر والمستقبل.
+
+كما نؤمن باستقلالية القرار الوطني، وبالشفافية والمسؤولية، وبالعمل السلمي والمدني المنظم، وبأن الحرية والكرامة يجب أن تتحولا بالجهد والمثابرة إلى إرث راسخ تتوارثه الأجيال.`
+            },
+            {
+                id: 'hikayat-iris',
+                badge: 'سندالة 10 • البداية والحلم الممتد',
+                title: 'حكاية إيرس',
+                subtitle: 'من شرارة الفكرة إلى مسار نهضة رافدية نحو عراق حر ومزدهر',
+                body: `بدأت حكاية إيرس من فكرة ونواة حملها المؤسس أمجد كريم محمود، الذي نظر إلى مستقبل العراق بروح الأمل والبناء؛ يرى عراقاً قوياً مرفوع الهامة، مستقراً في مؤسساته، مزدهراً بأبنائه، متصالحاً مع تاريخه ومقبلاً على عصره بعقل منفتح وقلب نابض بحب الوطن.
+
+ومن تلك النواة انطلقت حركة إيرس الوطنية لتنسج حكاية شبابية رافدية متجددة؛ حكاية كل شاب وشابة يرفضون اليأس، ويختارون البناء والوعي، ليبقى العراق منارةً للضياء، وتبقى الحرية إرثاً حقيقياً لا حلماً للأجيال.`
             }
+        ];
 
-            j.step = targetStep;
-            saveJoinState(true);
-            renderPage();
-        }
+        function renderAboutPage() {
+            const renderSandanaAccordion = (item, prefix) => {
+                const key = prefix + '-' + item.id;
+                const isOpen = Boolean(state.openAccordions[key]);
+                const paragraphs = String(item.body || '')
+                    .split(/\n\s*\n/)
+                    .map(p => p.trim())
+                    .filter(Boolean);
 
-        function regenerateJoinOtp() {
-            if (!state.join) state.join = defaultJoinState();
-            state.join.generatedOtp = generateRandomOtp();
-            state.join.enteredOtp = '';
-            saveJoinState(true);
-            renderPage();
-            showToast('تم توليد رمز تحقق عشوائي جديد');
-        }
-
-        function fillRandomOtpHelper() {
-            if (!state.join) state.join = defaultJoinState();
-            state.join.enteredOtp = String(state.join.generatedOtp);
-            saveJoinState(true);
-            renderPage();
-            showToast('تم تعبئة رمز التحقق العشوائي');
-        }
-
-        function submitJoinApplication() {
-            if (!state.join) state.join = defaultJoinState();
-            const j = state.join;
-            const code = (j.enteredOtp || '').trim();
-            if (!code) {
-                showToast('يرجى إدخال رمز التحقق لتأكيده');
-                return;
-            }
-            if (code !== String(j.generatedOtp)) {
-                showToast('رمز التحقق غير مطابق للرمز العشوائي المولد');
-                return;
-            }
-
-            j.status = 'reviewing';
-            j.submittedAt = Date.now();
-            j.approveAfterMs = THREE_HOURS_MS;
-            j.step = 3;
-            saveJoinState(true);
-            renderSidebarLinks();
-            renderPage();
-            showToast('تم إرسال الطلب؛ جاري المراجعة لمدة 3 ساعات');
-        }
-
-        function completeThreeHoursNowForPreview() {
-            if (!state.join) return;
-            state.join.status = 'approved';
-            if (!state.join.memberId) state.join.memberId = generateRandomMemberId();
-            saveJoinState(true);
-            renderSidebarLinks();
-            renderPage();
-            showToast('اكتملت المراجعة: تم اعتماد العضوية ومنح رقم ID خاص');
-        }
-
-        function resetJoinApplication() {
-            state.join = defaultJoinState();
-            localStorage.removeItem(STORAGE_JOIN_KEY);
-            renderSidebarLinks();
-            renderPage();
-            showToast('تمت إعادة تعيين استمارة الانضمام');
-        }
-
-        function toggleJoinIdFlip() {
-            if (!state.join) return;
-            state.join.cardFlipped = !state.join.cardFlipped;
-            saveJoinState(true);
-            renderPage();
-        }
-
-        function startJoinCountdownWatcher() {
-            if (joinTimerInterval) {
-                clearInterval(joinTimerInterval);
-                joinTimerInterval = null;
-            }
-            state.join = evaluateJoinApproval(state.join);
-            if (!state.join || state.join.status !== 'reviewing') return;
-
-            joinTimerInterval = setInterval(() => {
-                const prev = state.join.status;
-                state.join = evaluateJoinApproval(state.join);
-                if (state.join.status === 'approved' && prev !== 'approved') {
-                    saveJoinState(true);
-                    clearInterval(joinTimerInterval);
-                    joinTimerInterval = null;
-                    renderSidebarLinks();
-                    renderPage();
-                    showToast('مبروك! تم قبول طلبك تلقائياً وأصبحت عضواً معتمداً');
-                    return;
-                }
-                const clock = document.getElementById('join-countdown-clock');
-                if (clock) clock.textContent = formatRemaining3Hours(state.join);
-            }, 1000);
-        }
-
-        function renderJoinProfilePage() {
-            state.join = evaluateJoinApproval(state.join || loadJoinState());
-            const j = state.join;
-            const isSubmitted = j.status === 'reviewing' || j.status === 'approved';
-            const isApproved = j.status === 'approved';
-            const remClock = formatRemaining3Hours(j);
-
-            const stepBadge = (done, label) => `
-                <div class="flex items-center gap-2 px-3 py-2 rounded-2xl ${done ? 'bg-emerald-500/15 border border-emerald-400/50 text-emerald-700 dark:text-emerald-300' : 'theme-surface-alt text-mut'} text-xs font-extrabold">
-                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-black ${done ? 'bg-emerald-500 text-white' : 'bg-purple-600/20 text-purple-700 dark:text-purple-200'}">${done ? '✓' : '•'}</span>
-                    <span>${label}</span>
+                return `
+                <div class="rounded-2xl theme-surface-alt border border-thm overflow-hidden transition-all hover:border-purple-400/70">
+                    <button type="button" onclick="toggleAccordion('${key}', this)" aria-expanded="${isOpen}" class="w-full px-4 sm:px-5 py-4 flex items-center justify-between gap-3 text-start hover:bg-purple-600/5 transition-colors">
+                        <div class="min-w-0">
+                            <span class="inline-block text-[10px] sm:text-xs font-extrabold text-purple-700 dark:text-purple-300 mb-1">${escapeAttr(item.badge)}</span>
+                            <h3 class="text-base sm:text-lg font-black text-purple-800 dark:text-purple-100 leading-snug">${escapeAttr(item.title)}</h3>
+                            <p class="text-xs text-sec mt-0.5 leading-relaxed">${escapeAttr(item.subtitle)}</p>
+                        </div>
+                        <span data-accordion-arrow class="px-3 py-1 rounded-xl bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold shrink-0">${isOpen ? '▲' : '▼'}</span>
+                    </button>
+                    <div id="collapse-${key}" class="sandana-collapse ${isOpen ? 'open' : ''}">
+                        <div class="sandana-collapse-inner">
+                            <div class="px-4 sm:px-6 pb-5 pt-3.5 border-t border-thm space-y-3 text-xs sm:text-sm text-sec leading-loose">
+                                ${paragraphs.map(para => `<p>${escapeAttr(para)}</p>`).join('')}
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            `;
+                `;
+            };
 
             return `
-            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6 animate-view">
-                <div class="theme-surface rounded-3xl p-6 sm:p-8">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-thm pb-5">
+            <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-7 animate-view">
+                <header class="theme-surface rounded-3xl p-6 sm:p-9 text-center">
+                    <div class="flex justify-center mb-3">
+                        ${buildSunStarMarkup({ className: 'w-16 h-16 text-purple-700 dark:text-purple-200', strokeWidth: 3.3 })}
+                    </div>
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">إرث الرافدين وبابل • حركة إيرس الوطنية</span>
+                    <h1 class="text-2xl sm:text-4xl font-black mt-1">من نحن</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-2 max-w-2xl mx-auto leading-relaxed">
+                        اضغط على أي سندالة منسدلة لفتح شرحها المفصل المستلهم من روح العراق وحكمة بابل ورسالة الحركة.
+                    </p>
+                </header>
+
+                <!-- First Group: الميثاق، الأرض، السماء، السلالة -->
+                <div class="theme-surface rounded-3xl p-5 sm:p-7 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-thm">
                         <div>
-                            <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">IRIS • ${isSubmitted ? 'PROFILE & APPLICATION STATUS' : 'JOIN FORM'}</span>
-                            <h1 class="text-2xl sm:text-4xl font-black mt-1">${isSubmitted ? 'ملفك الشخصي' : 'تقديم استمارة انضمام للحركة'}</h1>
-                            <p class="text-xs sm:text-sm text-sec mt-1">
-                                ${isSubmitted ? 'متابعة مراجعة طلب الانضمام والهوية التعريفية' : 'أكمل الخطوات الثلاث لتقديم طلب الانضمام إلى حركة إيرس الوطنية'}
-                            </p>
+                            <span class="text-[11px] font-extrabold text-purple-700 dark:text-purple-300">المجموعة الأولى • جذور بابل والرافدين</span>
+                            <h2 class="text-lg sm:text-xl font-black mt-0.5">الميثاق والأرض والسماء والسلالة</h2>
                         </div>
-                        <div class="flex flex-wrap gap-2">
-                            ${stepBadge(isSubmitted || j.step > 1, '1. البيانات')}
-                            ${stepBadge(isSubmitted || j.step > 2, '2. الحساب')}
-                            ${stepBadge(isSubmitted, '3. التحقق والإرسال')}
-                        </div>
+                        <span class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">4 سندالات</span>
                     </div>
-
-                    ${isSubmitted ? `
-                    <div class="mt-6 space-y-6">
-                        <div class="rounded-3xl p-5 sm:p-6 ${isApproved ? 'bg-emerald-500/10 border border-emerald-400/40' : 'theme-surface-alt'} flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                            <div class="space-y-1">
-                                <span class="inline-block px-3 py-1 rounded-full text-xs font-black ${isApproved ? 'bg-emerald-600 text-white' : 'bg-purple-600/20 text-purple-700 dark:text-purple-200'}">
-                                    ${isApproved ? '✓ عضو معتمد' : 'قيد المراجعة التلقائية (3 ساعات)'}
-                                </span>
-                                <h2 class="text-xl font-black mt-2">${escapeAttr(j.fullName || 'مقدم الطلب')}</h2>
-                                <p class="text-xs sm:text-sm text-sec">
-                                    ${isApproved
-                                        ? 'تم اعتماد طلبك تلقائياً بعد اكتمال مدة 3 ساعات وأصبحت عضواً معتمداً في الحركة.'
-                                        : 'طلبك قيد المراجعة الآن؛ وبعد اكتمال 3 ساعات سيتم قبوله تلقائياً ومنحك صفة عضو معتمد ورقم ID عشوائي خاص.'}
-                                </p>
-                            </div>
-                            <div class="text-center md:text-end shrink-0 space-y-2">
-                                ${isApproved ? `
-                                    <div class="text-xs text-mut font-bold">رقم الهوية الخاص بك</div>
-                                    <div class="text-xl font-black text-emerald-700 dark:text-emerald-300" dir="ltr">${escapeAttr(j.memberId)}</div>
-                                ` : `
-                                    <div class="text-xs text-mut font-bold">الوقت المتبقي للقبول التلقائي</div>
-                                    <div id="join-countdown-clock" class="text-2xl font-black text-purple-700 dark:text-purple-200" dir="ltr">${remClock}</div>
-                                    <button type="button" onclick="completeThreeHoursNowForPreview()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black transition-all">
-                                        محاكاة اكتمال 3 ساعات الآن
-                                    </button>
-                                `}
-                            </div>
-                        </div>
-
-                        ${isApproved ? `
-                        <div class="max-w-md mx-auto">
-                            <div onclick="toggleJoinIdFlip()" class="id-flip-scene">
-                                <div class="id-flip-card ${j.cardFlipped ? 'is-flipped' : ''}">
-                                    <div class="id-flip-face id-tier-member rounded-3xl p-6 text-white flex flex-col justify-between">
-                                        <div class="flex items-start justify-between gap-2 relative z-10">
-                                            <div>
-                                                <span class="text-[10px] font-extrabold tracking-wider uppercase text-purple-200">حركة إيرس الوطنية • IRIS</span>
-                                                <h3 class="text-lg font-black mt-1">${escapeAttr(j.fullName)}</h3>
-                                                <p class="text-xs text-purple-100/90 mt-0.5">${escapeAttr(j.specialty || 'عضو')}</p>
-                                            </div>
-                                            <span class="px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/50 text-emerald-200 text-xs font-black">✓ عضو معتمد</span>
-                                        </div>
-                                        <div class="pt-4 border-t border-white/15 flex items-center justify-between text-xs relative z-10">
-                                            <span>${escapeAttr(j.governorate)} • ${escapeAttr(j.district)}</span>
-                                            <span class="font-black tracking-wider" dir="ltr">${escapeAttr(j.memberId)}</span>
-                                        </div>
-                                    </div>
-                                    <div class="id-flip-face id-flip-back id-tier-council rounded-3xl p-6 text-white flex flex-col justify-between">
-                                        <div>
-                                            <span class="text-xs font-extrabold text-purple-200">بطاقة عضوية معتمدة — الوجه الخلفي</span>
-                                            <p class="text-xs text-purple-100/90 mt-2 leading-relaxed">
-                                                هوية عضو معتمد في حركة إيرس الوطنية. اضغط للعودة إلى الوجه الأمامي.
-                                            </p>
-                                        </div>
-                                        <div class="flex items-center justify-between text-xs pt-3 border-t border-white/15">
-                                            <span>${escapeAttr(j.email)}</span>
-                                            <span class="font-black" dir="ltr">${escapeAttr(j.memberId)}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-[11px] text-mut text-center mt-2">اضغط على البطاقة لقلبها بين الوجه الأمامي والخلفي</p>
-                        </div>
-                        ` : ''}
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-                            <div class="p-4 rounded-2xl theme-surface-alt"><span class="text-mut block mb-1">الاسم الثلاثي</span><strong class="text-sm font-black">${escapeAttr(j.fullName)}</strong></div>
-                            <div class="p-4 rounded-2xl theme-surface-alt"><span class="text-mut block mb-1">المحافظة والمنطقة</span><strong class="text-sm font-black">${escapeAttr(j.governorate)} — ${escapeAttr(j.district)}</strong></div>
-                            <div class="p-4 rounded-2xl theme-surface-alt"><span class="text-mut block mb-1">أقرب نقطة دالة</span><strong class="text-sm font-black">${escapeAttr(j.landmark)}</strong></div>
-                            <div class="p-4 rounded-2xl theme-surface-alt"><span class="text-mut block mb-1">تاريخ الميلاد</span><strong class="text-sm font-black">${escapeAttr(j.birthDay)}/${escapeAttr(j.birthMonth)}/${escapeAttr(j.birthYear)}</strong></div>
-                            <div class="p-4 rounded-2xl theme-surface-alt"><span class="text-mut block mb-1">رقم الهاتف</span><strong class="text-sm font-black" dir="ltr">${escapeAttr(j.phone)}</strong></div>
-                            <div class="p-4 rounded-2xl theme-surface-alt"><span class="text-mut block mb-1">الاختصاص</span><strong class="text-sm font-black">${escapeAttr(j.specialty)}</strong></div>
-                            <div class="p-4 rounded-2xl theme-surface-alt sm:col-span-2 lg:col-span-3"><span class="text-mut block mb-1">لماذا تريد الانضمام لحركتنا</span><p class="text-sm text-sec leading-relaxed">${escapeAttr(j.reason)}</p></div>
-                        </div>
-
-                        <div class="flex justify-end">
-                            <button type="button" onclick="resetJoinApplication()" class="px-4 py-2.5 rounded-2xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold text-sec">
-                                إعادة تقديم طلب جديد
-                            </button>
-                        </div>
+                    <div class="space-y-3">
+                        ${ABOUT_SANDANA_FIRST_GROUP.map(item => renderSandanaAccordion(item, 'about-g1')).join('')}
                     </div>
-                    ` : `
-                    <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                        <div class="lg:col-span-7 space-y-5">
-                            ${j.step === 1 ? `
-                            <div class="space-y-4">
-                                <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">الخطوة الأولى: المعلومات الشخصية والانضمام</h2>
+                </div>
 
-                                <div>
-                                    <label class="block text-xs font-extrabold mb-1.5">الاسم الثلاثي</label>
-                                    <input type="text" value="${escapeAttr(j.fullName)}" oninput="onJoinFieldInput('fullName', this.value)" placeholder="أدخل الاسم الثلاثي الكامل" class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">المحافظة</label>
-                                        <select onchange="onJoinFieldInput('governorate', this.value)" class="w-full px-4 py-3 rounded-2xl theme-input text-sm">
-                                            ${IRAQ_GOVERNORATES.map(gov => `<option value="${escapeAttr(gov)}" ${j.governorate === gov ? 'selected' : ''}>${escapeAttr(gov)}</option>`).join('')}
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">المنطقة</label>
-                                        <input type="text" value="${escapeAttr(j.district)}" oninput="onJoinFieldInput('district', this.value)" placeholder="اسم المنطقة أو الحي" class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-3 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">اليوم</label>
-                                        <input type="number" min="1" max="31" value="${escapeAttr(j.birthDay)}" oninput="onJoinFieldInput('birthDay', this.value)" placeholder="يوم" class="w-full px-3.5 py-3 rounded-2xl theme-input text-sm" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">الشهر</label>
-                                        <input type="number" min="1" max="12" value="${escapeAttr(j.birthMonth)}" oninput="onJoinFieldInput('birthMonth', this.value)" placeholder="شهر" class="w-full px-3.5 py-3 rounded-2xl theme-input text-sm" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">السنة</label>
-                                        <input type="number" min="1940" max="2026" value="${escapeAttr(j.birthYear)}" oninput="onJoinFieldInput('birthYear', this.value)" placeholder="سنة" class="w-full px-3.5 py-3 rounded-2xl theme-input text-sm" />
-                                    </div>
-                                </div>
-
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">أقرب نقطة دالة</label>
-                                        <input type="text" value="${escapeAttr(j.landmark)}" oninput="onJoinFieldInput('landmark', this.value)" placeholder="قرب ساحة أو جامع أو معلم" class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-extrabold mb-1.5">رقم الهاتف</label>
-                                        <input type="tel" value="${escapeAttr(j.phone)}" oninput="onJoinFieldInput('phone', this.value)" placeholder="07XXXXXXXXX" class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-extrabold mb-1.5">الاختصاص</label>
-                                    <input type="text" value="${escapeAttr(j.specialty)}" oninput="onJoinFieldInput('specialty', this.value)" placeholder="هندسة، قانون، إعلام، إدارة..." class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-extrabold mb-1.5">لماذا تريد الانضمام لحركتنا</label>
-                                    <textarea rows="3" oninput="onJoinFieldInput('reason', this.value)" placeholder="اكتب بإيجاز دوافعك ورؤيتك للانضمام لحركتنا..." class="w-full px-4 py-3 rounded-2xl theme-input text-sm">${escapeAttr(j.reason)}</textarea>
-                                </div>
-
-                                <div class="pt-2 flex justify-end">
-                                    <button type="button" onclick="goToJoinStep(2)" class="btn-iris-royal px-6 py-3 rounded-2xl text-sm font-extrabold">
-                                        التالي: الخطوة الثانية ←
-                                    </button>
-                                </div>
-                            </div>
-                            ` : ''}
-
-                            ${j.step === 2 ? `
-                            <div class="space-y-4">
-                                <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">الخطوة الثانية: البريد الإلكتروني ورمز السر</h2>
-
-                                <div>
-                                    <label class="block text-xs font-extrabold mb-1.5">بريدك الإلكتروني</label>
-                                    <input type="email" value="${escapeAttr(j.email)}" oninput="onJoinFieldInput('email', this.value)" placeholder="name@example.com" class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-extrabold mb-1.5">رمز السر</label>
-                                    <input type="password" value="${escapeAttr(j.password)}" oninput="onJoinFieldInput('password', this.value)" placeholder="أدخل رمز السر" class="w-full px-4 py-3 rounded-2xl theme-input text-sm" />
-                                </div>
-
-                                <div class="pt-2 flex items-center justify-between gap-3">
-                                    <button type="button" onclick="goToJoinStep(1)" class="px-5 py-3 rounded-2xl theme-surface-alt text-xs font-extrabold text-sec">
-                                        → الرجوع للخطوة الأولى
-                                    </button>
-                                    <button type="button" onclick="goToJoinStep(3)" class="btn-iris-royal px-6 py-3 rounded-2xl text-sm font-extrabold">
-                                        التالي: رمز التحقق ←
-                                    </button>
-                                </div>
-                            </div>
-                            ` : ''}
-
-                            ${j.step === 3 ? `
-                            <div class="space-y-4">
-                                <h2 class="text-lg font-black text-purple-700 dark:text-purple-200">الخطوة الثالثة: تأكيد رمز التحقق</h2>
-
-                                <div class="p-4 rounded-2xl theme-surface-alt flex flex-wrap items-center justify-between gap-3">
-                                    <div>
-                                        <span class="text-xs text-mut font-bold block">رمز التحقق العشوائي المولد تلقائياً</span>
-                                        <strong class="text-xl font-black tracking-widest text-purple-700 dark:text-purple-200" dir="ltr">${escapeAttr(j.generatedOtp)}</strong>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" onclick="fillRandomOtpHelper()" class="px-3 py-2 rounded-xl theme-surface text-xs font-extrabold text-emerald-700 dark:text-emerald-300 hover:border-emerald-400">
-                                            إدراج الرمز
-                                        </button>
-                                        <button type="button" onclick="regenerateJoinOtp()" class="px-3.5 py-2 rounded-xl theme-surface text-xs font-extrabold text-purple-700 dark:text-purple-200 hover:border-purple-400">
-                                            توليد رمز جديد
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-extrabold mb-1.5">أدخل رمز التحقق لتأكيده</label>
-                                    <input type="text" value="${escapeAttr(j.enteredOtp)}" oninput="onJoinFieldInput('enteredOtp', this.value)" placeholder="اكتب رمز التحقق العشوائي الظاهر أعلاه" class="w-full px-4 py-3 rounded-2xl theme-input text-sm tracking-widest" />
-                                </div>
-
-                                <div class="pt-2 flex items-center justify-between gap-3">
-                                    <button type="button" onclick="goToJoinStep(2)" class="px-5 py-3 rounded-2xl theme-surface-alt text-xs font-extrabold text-sec">
-                                        → الرجوع للخطوة الثانية
-                                    </button>
-                                    <button type="button" onclick="submitJoinApplication()" class="btn-iris-royal px-7 py-3 rounded-2xl text-sm font-extrabold">
-                                        إرسال الطلب
-                                    </button>
-                                </div>
-                            </div>
-                            ` : ''}
+                <!-- Second Group Directly Beneath: الوطن، العقيدة، من نحن، لماذا تأسست حركة إيرس الوطنية، بماذا نؤمن، حكاية إيرس -->
+                <div class="theme-surface rounded-3xl p-5 sm:p-7 space-y-3.5">
+                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-thm">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-purple-700 dark:text-purple-300">المجموعة الثانية • الهوية والرسالة والحكاية</span>
+                            <h2 class="text-lg sm:text-xl font-black mt-0.5">الوطن والعقيدة ومن نحن ومسيرة إيرس</h2>
                         </div>
-
-                        <!-- Live Preview Panel (RAF throttled) -->
-                        <div class="lg:col-span-5 theme-surface-alt rounded-3xl p-5 space-y-3">
-                            <div class="flex items-center justify-between border-b border-thm pb-2.5">
-                                <span class="text-xs font-black text-purple-700 dark:text-purple-200">معاينة حية للاستمارة</span>
-                                <span id="jprev-step" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200">الخطوة ${j.step || 1} من 3</span>
-                            </div>
-                            <div class="space-y-2 text-xs">
-                                <div><span class="text-mut">الاسم الثلاثي: </span><strong id="jprev-name" class="font-black">${escapeAttr(j.fullName || 'الاسم الثلاثي يظهر هنا')}</strong></div>
-                                <div><span class="text-mut">الموقع: </span><span id="jprev-loc" class="font-bold text-sec">${escapeAttr([j.governorate, j.district, j.landmark].filter(Boolean).join(' • ') || 'المحافظة والمنطقة وأقرب نقطة دالة')}</span></div>
-                                <div><span class="text-mut">الميلاد: </span><span id="jprev-birth" class="font-bold text-sec">${escapeAttr([j.birthDay, j.birthMonth, j.birthYear].filter(Boolean).join('/') || 'يوم / شهر / سنة')}</span></div>
-                                <div><span class="text-mut">الهاتف: </span><span id="jprev-phone" class="font-bold text-sec" dir="ltr">${escapeAttr(j.phone || 'رقم الهاتف')}</span></div>
-                                <div><span class="text-mut">الاختصاص: </span><span id="jprev-spec" class="font-bold text-sec">${escapeAttr(j.specialty || 'الاختصاص')}</span></div>
-                                <div><span class="text-mut">البريد الإلكتروني: </span><span id="jprev-email" class="font-bold text-sec">${escapeAttr(j.email || 'البريد الإلكتروني')}</span></div>
-                                <div><span class="text-mut">رمز السر: </span><span id="jprev-pass" class="font-bold text-sec">${j.password ? '•••••••• (مُدخل)' : 'غير مُدخل'}</span></div>
-                                <div class="pt-1 border-t border-thm">
-                                    <span class="text-mut block mb-0.5">سبب الانضمام:</span>
-                                    <p id="jprev-reason" class="text-sec leading-relaxed">${escapeAttr(j.reason || 'سبب الرغبة بالانضمام يظهر هنا مباشرة...')}</p>
-                                </div>
-                            </div>
-                        </div>
+                        <span class="px-3 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">5 سندالات</span>
                     </div>
-                    `}
+                    <div class="space-y-3">
+                        ${ABOUT_SANDANA_SECOND_GROUP.map(item => renderSandanaAccordion(item, 'about-g2')).join('')}
+                    </div>
                 </div>
             </section>
             `;
         }
 
-        (function bootIrisPreview() {
-            applyTheme();
-            renderStaticSunEmblems();
-            applyLanguageDirection();
-            renderPage();
-        })();
-    </script>
-</body>
-</html>
+        function renderDiscoverPage() {
+            return renderCombinedAboutDiscoverPage('discover');
+        }
+<!-- ... existing code ... -->

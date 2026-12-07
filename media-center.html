@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركز الإعلامي | حركة إيرس الوطنية</title>
+    <meta name="description" content="المركز الإعلامي الرسمي لحركة إيرس الوطنية: الأخبار، البيانات الرسمية، والتغطيات الميدانية.">
+    <meta name="theme-color" content="#7C3AED">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: ['selector', '[data-theme="dark"]'],
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        :root,
+        [data-theme="light"] {
+            --bg-main: #FAF8FF;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #F4EFFF;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --text-primary: #1E1B2E;
+            --text-secondary: #4C4466;
+            --text-muted: #756B94;
+            --border-color: #E2D5FF;
+            --shadow-card: 0 10px 26px -10px rgba(109, 40, 217, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0A0617;
+            --bg-surface: #150E2C;
+            --bg-surface-alt: #221647;
+            --bg-header: rgba(10, 6, 23, 0.96);
+            --text-primary: #F8FAFC;
+            --text-secondary: #DCD0F5;
+            --text-muted: #A999D1;
+            --border-color: #432A85;
+            --shadow-card: 0 12px 32px -10px rgba(124, 58, 237, 0.28);
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.18s ease, color 0.18s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .theme-surface {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-surface-alt {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+        }
+
+        .text-sec { color: var(--text-secondary); }
+        .text-mut { color: var(--text-muted); }
+        .border-thm { border-color: var(--border-color); }
+
+        .btn-iris-royal {
+            background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A67BFF 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+
+        .btn-iris-royal:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeUpFast {
+            from { opacity: 0.7; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-view {
+            animation: fadeUpFast 0.14s ease-out both;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+    <header class="fixed top-0 inset-x-0 z-40 theme-header">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl btn-iris-royal flex items-center justify-center font-black text-sm">IRIS</div>
+                <div>
+                    <span id="mc-brand-title" class="text-base sm:text-lg font-black block leading-none">المركز الإعلامي — حركة إيرس الوطنية</span>
+                    <span id="mc-brand-sub" class="text-[11px] font-semibold text-purple-600 dark:text-purple-300 mt-1 block">Iris National Movement • Media Center</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleMcLang()" class="h-10 px-3.5 rounded-xl theme-surface text-xs font-extrabold text-purple-700 dark:text-purple-200 hover:border-purple-400">
+                    <span id="mc-lang-label">EN</span>
+                </button>
+                <button type="button" onclick="toggleMcTheme()" aria-label="تبديل المظهر" class="w-10 h-10 rounded-xl theme-surface flex items-center justify-center text-purple-700 dark:text-amber-300 hover:border-purple-400">
+                    <span id="mc-theme-icon">☀</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="media-center-root" class="pt-24 pb-16"></main>
+
+    <footer class="theme-surface border-t border-thm py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-mut">
+            <span>حركة إيرس الوطنية — المركز الإعلامي</span>
+            <span>© 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_MEDIA_KEY = 'iris_live_v2_media';
+        const STORAGE_MEDIA_CLEARED_KEY = 'iris_live_v2_media_cleared';
+        let renderRafId = null;
+
+        function safeReadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function escapeAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function createMediaArtworkUri(title, date, category) {
+            const safeTitle = String(title || 'إيرس').replace(/[<>&"]/g, '');
+            const safeDate = String(date || '2026').replace(/[<>&"]/g, '');
+            const safeCat = String(category || 'news').toUpperCase().replace(/[<>&"]/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1E0B4B"/>
+                        <stop offset="55%" stop-color="#5B21B6"/>
+                        <stop offset="100%" stop-color="#8B5CF6"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="450" fill="url(#g)"/>
+                <circle cx="400" cy="185" r="78" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+                <text x="400" y="95" text-anchor="middle" fill="#E9D5FF" font-size="18" font-family="Cairo, sans-serif" font-weight="800">${safeCat} • ${safeDate}</text>
+                <text x="400" y="295" text-anchor="middle" fill="#FFFFFF" font-size="28" font-family="Cairo, sans-serif" font-weight="900">${safeTitle.slice(0, 44)}</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_MEDIA = [
+            {
+                id: 'm-1',
+                title: 'إطلاق الرؤية الفكرية الرافدية لحركة إيرس الوطنية',
+                date: '2026/10/03',
+                category: 'news',
+                categoryName: 'الأخبار',
+                summary: 'انطلاقة شبابية وطنية مستقلة تضع الفكر والوعي وبناء المؤسسات في صدارة العمل العام.',
+                body: 'أعلنت حركة إيرس الوطنية انطلاقتها الفكرية والوطنية المستقلة لتعزيز الوعي المدني، وتمكين الشباب، وبناء مسار تنموي مستدام يرتكز على الكرامة وسيادة القانون.',
+                image: createMediaArtworkUri('الرؤية الفكرية الرافدية', '2026/10/03', 'الأخبار')
+            },
+            {
+                id: 'm-2',
+                title: 'بيان حول استقلالية القرار الوطني والتمويل الذاتي',
+                date: '2026/10/20',
+                category: 'statements',
+                categoryName: 'البيانات',
+                summary: 'تأكيد رسمي على أن استقلال الحركة ينبع من مساهمات أعضائها جميعاً وولائها للوطن.',
+                body: 'جددت حركة إيرس الوطنية تأكيدها على أن مصاريف الحركة وأنشطتها تأتي من أعضائها جميعاً، وأن قرارها الوطني مستقل بالكامل وخاضع للمصلحة العامة.',
+                image: createMediaArtworkUri('استقلالية القرار الوطني', '2026/10/20', 'البيانات')
+            },
+            {
+                id: 'm-3',
+                title: 'مبادرات شبابية وبيئية في المحافظات العراقية',
+                date: '2026/11/12',
+                category: 'field',
+                categoryName: 'الميدان',
+                summary: 'فرق شبابية تطوعية تنفذ أنشطة توعية بيئية ومجتمعية وترسخ روح التكافل.',
+                body: 'باشرت الفرق التطوعية التابعة للحركة تنفيذ سلسلة أنشطة ميدانية تركز على حماية البيئة والماء، ودعم المبادرات الشبابية والثقافية في المجتمع.',
+                image: createMediaArtworkUri('مبادرات شبابية وبيئية', '2026/11/12', 'الميدان')
+            }
+        ];
+
+        function loadSavedMedia() {
+            if (localStorage.getItem(STORAGE_MEDIA_CLEARED_KEY) === 'true') {
+                const rawCleared = safeReadJson(STORAGE_MEDIA_KEY, null);
+                if (Array.isArray(rawCleared)) return rawCleared;
+            }
+            const raw = safeReadJson(STORAGE_MEDIA_KEY, null);
+            if (Array.isArray(raw) && raw.length > 0) return raw;
+            return [...DEFAULT_MEDIA];
+        }
+
+        const state = {
+            lang: localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar',
+            theme: localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark',
+            mediaTab: 'all',
+            slideIndex: 0,
+            mediaList: loadSavedMedia()
+        };
+
+        function t(key) {
+            const map = {
+                ar: { prevBtn: 'السابق', nextBtn: 'التالي' },
+                en: { prevBtn: 'Previous', nextBtn: 'Next' }
+            };
+            return (map[state.lang] && map[state.lang][key]) || map.ar[key] || key;
+        }
+
+        function scheduleRender() {
+            if (renderRafId !== null) return;
+            renderRafId = requestAnimationFrame(() => {
+                renderRafId = null;
+                renderMediaCenterView();
+            });
+        }
+
+        function renderMediaCenterPage() {
+            const tabs = [
+                { id: 'all', label: 'الكل' },
+                { id: 'news', label: 'الأخبار' },
+                { id: 'statements', label: 'البيانات' },
+                { id: 'field', label: 'الميدان' }
+            ];
+
+            const list = state.mediaTab === 'all'
+                ? state.mediaList
+                : state.mediaList.filter(m => m.category === state.mediaTab);
+
+            const activeItem = list.length > 0 ? list[state.slideIndex % list.length] : null;
+
+            return `
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-view">
+                <div>
+                    <h1 class="text-3xl sm:text-4xl font-black">المركز الإعلامي</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-1">الأخبار والبيانات الرسمية والتغطيات الميدانية لحركة إيرس الوطنية</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    ${tabs.map(tb => `
+                        <button type="button" onclick="state.mediaTab = '${tb.id}'; state.slideIndex = 0; scheduleRender();" class="px-4 py-2 rounded-2xl text-xs font-extrabold transition-all ${state.mediaTab === tb.id ? 'btn-iris-royal' : 'theme-surface text-sec hover:border-purple-400'}">
+                            ${tb.label}
+                        </button>
+                    `).join('')}
+                </div>
+
+                ${activeItem ? `
+                <div class="theme-surface rounded-3xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        <div class="lg:col-span-6 h-64 lg:h-auto bg-purple-950/30">
+                            <img src="${escapeAttr(activeItem.image)}" onerror="this.src='${escapeAttr(createMediaArtworkUri(activeItem.title, activeItem.date, activeItem.categoryName))}'" alt="${escapeAttr(activeItem.title)}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(activeItem.categoryName)}</span>
+                                    <span class="text-xs font-bold text-mut">${escapeAttr(activeItem.date)}</span>
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-black mb-3">${escapeAttr(activeItem.title)}</h2>
+                                <p class="text-sm text-sec leading-loose">${escapeAttr(activeItem.body)}</p>
+                            </div>
+                            <div class="pt-5 mt-5 border-t border-thm flex items-center gap-2">
+                                <button type="button" onclick="shiftMediaCenterSlide(-1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold">${t('prevBtn')}</button>
+                                <button type="button" onclick="shiftMediaCenterSlide(1, ${list.length})" class="px-4 py-2 rounded-xl theme-surface-alt hover:border-purple-400 text-xs font-extrabold">${t('nextBtn')}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                ` : '<p class="text-sm text-mut">لا توجد مواد في هذه النافذة حالياً.</p>'}
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    ${list.map((item, idx) => `
+                        <button type="button" onclick="state.slideIndex = ${idx}; scheduleRender();" class="p-4 rounded-2xl theme-surface hover:border-purple-400 transition-all text-start flex flex-col justify-between gap-2 ${idx === (state.slideIndex % list.length) ? 'ring-2 ring-purple-400' : ''}">
+                            <div>
+                                <span class="text-[11px] font-bold text-purple-700 dark:text-purple-300">${escapeAttr(item.categoryName)} • ${escapeAttr(item.date)}</span>
+                                <h3 class="text-sm font-extrabold mt-1 line-clamp-1">${escapeAttr(item.title)}</h3>
+                                <p class="text-xs text-mut mt-1 line-clamp-2">${escapeAttr(item.summary)}</p>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            </section>
+            `;
+        }
+
+        function shiftMediaCenterSlide(delta, total) {
+            if (!total) return;
+            state.slideIndex = (state.slideIndex + delta + total) % total;
+            scheduleRender();
+        }
+
+        function renderMediaCenterView() {
+            const root = document.getElementById('media-center-root');
+            if (root) {
+                root.innerHTML = renderMediaCenterPage();
+            }
+        }
+
+        function applyMcTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const icon = document.getElementById('mc-theme-icon');
+            if (icon) icon.textContent = state.theme === 'dark' ? '☀' : '☾';
+        }
+
+        function toggleMcTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('iris_v7_theme', state.theme);
+            applyMcTheme();
+        }
+
+        function applyMcLang() {
+            const isEn = state.lang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'ar';
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+            const lbl = document.getElementById('mc-lang-label');
+            const title = document.getElementById('mc-brand-title');
+            if (lbl) lbl.textContent = isEn ? 'عربي' : 'EN';
+            if (title) title.textContent = isEn ? 'Media Center — Iris National Movement' : 'المركز الإعلامي — حركة إيرس الوطنية';
+        }
+
+        function toggleMcLang() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('iris_v7_lang', state.lang);
+            applyMcLang();
+            scheduleRender();
+        }
+
+        applyMcTheme();
+        applyMcLang();
+        renderMediaCenterView();
+    </script>
+</body>
+</html>

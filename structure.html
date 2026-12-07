@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هيكلة الحركة | حركة إيرس الوطنية</title>
+    <meta name="description" content="هيكلة حركة إيرس الوطنية: القيادة، القيادة التنفيذية، والمجلس الوطني والمديريات.">
+    <meta name="theme-color" content="#7C3AED">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                darkMode: ['selector', '[data-theme="dark"]'],
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Cairo', 'Tajawal', 'Inter', 'sans-serif']
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        :root,
+        [data-theme="light"] {
+            --bg-main: #FAF8FF;
+            --bg-surface: #FFFFFF;
+            --bg-surface-alt: #F4EFFF;
+            --bg-header: rgba(255, 255, 255, 0.96);
+            --text-primary: #1E1B2E;
+            --text-secondary: #4C4466;
+            --text-muted: #756B94;
+            --border-color: #E2D5FF;
+            --shadow-card: 0 10px 26px -10px rgba(109, 40, 217, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg-main: #0A0617;
+            --bg-surface: #150E2C;
+            --bg-surface-alt: #221647;
+            --bg-header: rgba(10, 6, 23, 0.96);
+            --text-primary: #F8FAFC;
+            --text-secondary: #DCD0F5;
+            --text-muted: #A999D1;
+            --border-color: #432A85;
+            --shadow-card: 0 12px 32px -10px rgba(124, 58, 237, 0.28);
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.18s ease, color 0.18s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .theme-surface {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-card);
+        }
+
+        .theme-surface-alt {
+            background-color: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+        }
+
+        .text-sec { color: var(--text-secondary); }
+        .text-mut { color: var(--text-muted); }
+        .border-thm { border-color: var(--border-color); }
+
+        .btn-iris-royal {
+            background: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 55%, #A67BFF 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+            transition: transform 0.12s ease, filter 0.12s ease;
+        }
+
+        .btn-iris-royal:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        @keyframes fadeUpFast {
+            from { opacity: 0.7; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-view {
+            animation: fadeUpFast 0.14s ease-out both;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+    <header class="fixed top-0 inset-x-0 z-40 theme-header">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl btn-iris-royal flex items-center justify-center font-black text-sm">IRIS</div>
+                <div>
+                    <span id="st-brand-title" class="text-base sm:text-lg font-black block leading-none">هيكلة الحركة — حركة إيرس الوطنية</span>
+                    <span class="text-[11px] font-semibold text-purple-600 dark:text-purple-300 mt-1 block">Iris National Movement • Structure</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleStLang()" class="h-10 px-3.5 rounded-xl theme-surface text-xs font-extrabold text-purple-700 dark:text-purple-200 hover:border-purple-400">
+                    <span id="st-lang-label">EN</span>
+                </button>
+                <button type="button" onclick="toggleStTheme()" aria-label="تبديل المظهر" class="w-10 h-10 rounded-xl theme-surface flex items-center justify-center text-purple-700 dark:text-amber-300 hover:border-purple-400">
+                    <span id="st-theme-icon">☀</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="structure-root" class="pt-24 pb-16"></main>
+
+    <!-- Square Leader Modal -->
+    <div id="leader-modal" onclick="if(event.target === this) closeLeaderModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+        <div class="theme-surface rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl animate-view relative">
+            <button type="button" onclick="closeLeaderModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-xl theme-surface-alt flex items-center justify-center text-sec">✕</button>
+
+            <div id="lm-photo-box" class="w-28 h-28 mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-purple-400/50 flex flex-col items-center justify-center mb-4"></div>
+
+            <div class="text-center mb-5">
+                <h3 id="lm-name" class="text-xl font-black"></h3>
+                <span id="lm-role" class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold"></span>
+            </div>
+
+            <div class="space-y-3 text-start">
+                <div class="p-4 rounded-2xl theme-surface-alt">
+                    <span id="lm-bio-label" class="text-xs font-extrabold text-purple-700 dark:text-purple-200 block mb-1">نبذة</span>
+                    <p id="lm-bio" class="text-sm text-sec leading-relaxed">لم تُنشر نبذة</p>
+                </div>
+                <div class="p-4 rounded-2xl theme-surface-alt">
+                    <span id="lm-tasks-label" class="text-xs font-extrabold text-purple-700 dark:text-purple-200 block mb-1">المهام</span>
+                    <p id="lm-tasks" class="text-sm text-sec leading-relaxed">لم تُنشر نبذة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Members Directory Modal -->
+    <div id="members-directory-modal" onclick="if(event.target === this) closeMembersDirectory()" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/75 backdrop-blur-md p-2 sm:p-5">
+        <div class="w-full max-w-6xl max-h-[94vh] overflow-y-auto rounded-[2rem] border border-purple-400/30 shadow-2xl" style="background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.24),transparent 55%),var(--bg-main)">
+            <div class="sticky top-0 z-10 flex items-center justify-between gap-3 px-5 py-4 sm:px-8 border-b border-thm" style="background:var(--bg-header);backdrop-filter:blur(16px)">
+                <div>
+                    <span class="text-[10px] font-black tracking-widest text-purple-500">IRIS • OUR PEOPLE</span>
+                    <h2 class="text-xl sm:text-2xl font-black">تعرّف على أعضاء الحركة</h2>
+                    <p class="text-xs text-sec mt-1">القيادة والمجلس الوطني والمديريات</p>
+                </div>
+                <button type="button" onclick="closeMembersDirectory()" aria-label="إغلاق" class="w-10 h-10 shrink-0 rounded-xl theme-surface-alt text-sec text-xl">×</button>
+            </div>
+            <div id="members-directory-content" class="p-4 sm:p-8"></div>
+        </div>
+    </div>
+
+    <footer class="theme-surface border-t border-thm py-6 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-mut">
+            <span>حركة إيرس الوطنية — هيكلة الحركة</span>
+            <span>© 2026</span>
+        </div>
+    </footer>
+
+    <script>
+        const STORAGE_STRUCTURE_KEY = 'iris_live_v2_structure';
+
+        const DEFAULT_FOUNDER = {
+            id: 'founder',
+            name: 'أمجد كريم محمود',
+            role: 'المؤسس-رئيس المجلس الوطني',
+            bio: 'لم تُنشر نبذة',
+            tasks: 'لم تُنشر نبذة',
+            photoDataUrl: ''
+        };
+
+        const DEFAULT_LEADERS_4 = [
+            { id: 'l-1', name: '-', role: 'رئيس المكتب السياسي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-2', name: '-', role: 'الأمين العام', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-3', name: 'كرار عباس العزاوي', role: 'رئيس الهيئة التنظيمية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'l-4', name: '-', role: 'نائب رئيس الحركة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' }
+        ];
+
+        const DEFAULT_COUNCIL_8 = [
+            { id: 'c-1', name: 'كمال الدين مصطفى', role: 'مدير المركز الاعلامي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-2', name: '-', role: 'مدير الميدان', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-3', name: '-', role: 'مدير التخطيط الاستراتيجي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-4', name: '-', role: 'مدير العلاقات العامة', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-5', name: '-', role: 'مدير الشؤون الشبابية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-6', name: '-', role: 'مدير الإعلام الرقمي', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-7', name: '-', role: 'مدير التنمية المجتمعية', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' },
+            { id: 'c-8', name: '-', role: 'مدير المتابعة والتنسيق', bio: 'لم تُنشر نبذة', tasks: 'لم تُنشر نبذة', photoDataUrl: '' }
+        ];
+
+        function safeReadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (err) {
+                return fallback;
+            }
+        }
+
+        function escapeAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function loadStructureData() {
+            const saved = safeReadJson(STORAGE_STRUCTURE_KEY, null);
+            if (saved && saved.founder && Array.isArray(saved.leaders) && Array.isArray(saved.council)) {
+                return {
+                    founder: { ...DEFAULT_FOUNDER, ...saved.founder },
+                    leaders: saved.leaders.map((item, idx) => ({ ...(DEFAULT_LEADERS_4[idx] || {}), ...item })),
+                    council: saved.council.map((item, idx) => ({ ...(DEFAULT_COUNCIL_8[idx] || {}), ...item }))
+                };
+            }
+            return {
+                founder: { ...DEFAULT_FOUNDER },
+                leaders: DEFAULT_LEADERS_4.map(x => ({ ...x })),
+                council: DEFAULT_COUNCIL_8.map(x => ({ ...x }))
+            };
+        }
+
+        const state = {
+            lang: localStorage.getItem('iris_v7_lang') === 'en' ? 'en' : 'ar',
+            theme: localStorage.getItem('iris_v7_theme') === 'light' ? 'light' : 'dark',
+            structure: loadStructureData()
+        };
+
+        function t(key) {
+            const map = {
+                ar: {
+                    unknownPhoto: 'صورة مجهولة',
+                    bioLabel: 'نبذة',
+                    tasksLabel: 'المهام',
+                    noBio: 'لم تُنشر نبذة'
+                },
+                en: {
+                    unknownPhoto: 'Anonymous Photo',
+                    bioLabel: 'Bio',
+                    tasksLabel: 'Responsibilities',
+                    noBio: 'No bio published yet'
+                }
+            };
+            return (map[state.lang] && map[state.lang][key]) || map.ar[key] || key;
+        }
+
+        function getStructureMemberById(id) {
+            if (state.structure.founder.id === id) return state.structure.founder;
+            const l = state.structure.leaders.find(item => item.id === id);
+            if (l) return l;
+            const c = state.structure.council.find(item => item.id === id);
+            if (c) return c;
+            return null;
+        }
+
+        function getAllStructureMembersFlat() {
+            return [
+                state.structure.founder,
+                ...state.structure.leaders,
+                ...state.structure.council
+            ];
+        }
+
+        function renderMemberAvatarSquare(member, sizeClass = 'w-20 h-20', iconClass = 'w-10 h-10') {
+            if (member && member.photoDataUrl) {
+                return `
+                <div class="${sizeClass} mx-auto rounded-2xl overflow-hidden theme-surface-alt border-2 border-purple-400/50 flex items-center justify-center mb-3">
+                    <img src="${member.photoDataUrl}" alt="${escapeAttr(member.name || member.role)}" class="w-full h-full object-cover">
+                </div>
+                `;
+            }
+            return `
+            <div class="${sizeClass} mx-auto rounded-2xl theme-surface-alt border-2 border-purple-400/50 flex flex-col items-center justify-center mb-3">
+                <svg class="${iconClass} text-purple-600 dark:text-purple-300" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
+                </svg>
+                <span class="text-[9px] text-mut mt-0.5">${t('unknownPhoto')}</span>
+            </div>
+            `;
+        }
+
+        function renderStructurePage() {
+            const f = state.structure.founder;
+            return `
+            <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 animate-view">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-extrabold text-purple-700 dark:text-purple-300">القيادة والمجلس الوطني والمديريات الثمانية</span>
+                    <h1 class="text-3xl sm:text-4xl font-black mt-1">هيكلة الحركة</h1>
+                    <p class="text-xs sm:text-sm text-sec mt-2">اضغط على أي شخصية لعرض البطاقة التعريفية والمهام</p>
+                    <button type="button" onclick="openMembersDirectory()" class="mt-6 inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-2xl btn-iris-royal shadow-lg hover:-translate-y-0.5 transition-all">
+                        <span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center" aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="text-start"><strong class="block text-sm sm:text-base">تعرّف على الأعضاء</strong><small class="block text-[10px] sm:text-xs opacity-80 font-semibold">الصور والتعريفات والمسؤوليات</small></span>
+                        <span class="text-lg" aria-hidden="true">←</span>
+                    </button>
+                </div>
+
+                <!-- Founder -->
+                <div class="flex justify-center">
+                    <button type="button" onclick="openLeaderModal('founder')" class="w-72 sm:w-80 rounded-3xl theme-surface hover:border-purple-400 p-6 text-center transition-all hover:-translate-y-1">
+                        ${renderMemberAvatarSquare(f, 'w-24 h-24', 'w-12 h-12')}
+                        <h2 class="text-lg font-black">${escapeAttr(f.name)}</h2>
+                        <span class="inline-block mt-1.5 px-3.5 py-1 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-extrabold">${escapeAttr(f.role)}</span>
+                    </button>
+                </div>
+
+                <!-- 4 Executive Leaders -->
+                <div>
+                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">القيادة التنفيذية</h3>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-4">
+                        ${state.structure.leaders.map(l => `
+                            <button type="button" onclick="openLeaderModal('${escapeAttr(l.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-2.5 sm:p-5 text-center transition-all hover:-translate-y-1">
+                                ${renderMemberAvatarSquare(l, 'w-12 h-12 sm:w-20 sm:h-20', 'w-6 h-6 sm:w-10 sm:h-10')}
+                                <h4 class="text-xs sm:text-base font-black leading-tight line-clamp-2">${escapeAttr(l.name)}</h4>
+                                <span class="inline-block mt-1 px-2 sm:px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[9px] sm:text-[11px] font-extrabold leading-tight">${escapeAttr(l.role)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- 8 Council & Directorate Members -->
+                <div>
+                    <h3 class="text-lg font-black text-purple-700 dark:text-purple-300 mb-4 text-center">المديريات الثمانية والمجلس</h3>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        ${state.structure.council.map(c => `
+                            <button type="button" onclick="openLeaderModal('${escapeAttr(c.id)}')" class="rounded-2xl sm:rounded-3xl theme-surface hover:border-purple-400 p-4 sm:p-5 text-center transition-all hover:-translate-y-1">
+                                ${renderMemberAvatarSquare(c, 'w-16 h-16 sm:w-20 sm:h-20', 'w-8 h-8 sm:w-10 sm:h-10')}
+                                <h4 class="text-sm sm:text-base font-black">${escapeAttr(c.name)}</h4>
+                                <span class="inline-block mt-1 px-3 py-0.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-[10px] sm:text-[11px] font-extrabold">${escapeAttr(c.role)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+
+        function openMembersDirectory() {
+            const people = getAllStructureMembersFlat();
+            const content = document.getElementById('members-directory-content');
+            if (!content) return;
+            const groups = [
+                { title: 'قيادة الحركة', people: [state.structure.founder] },
+                { title: 'القيادة التنفيذية', people: state.structure.leaders },
+                { title: 'المجلس الوطني والمديريات', people: state.structure.council }
+            ];
+            content.innerHTML = `
+                <div class="rounded-3xl p-5 sm:p-7 mb-7 text-center border border-purple-400/20" style="background:linear-gradient(120deg,rgba(76,29,149,.24),rgba(30,20,54,.18))">
+                    <p class="text-sm sm:text-base text-sec leading-loose">تعرّف على الشخصيات والمسؤوليات التنظيمية في حركة إيرس الوطنية. اختر بطاقة أي عضو لقراءة نبذته ومهامه.</p>
+                    <div class="mt-4 flex flex-wrap justify-center gap-2"><span class="px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-bold">${people.length} موقعاً تنظيمياً</span><span class="px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-700 dark:text-purple-200 text-xs font-bold">ملفات تعريفية</span></div>
+                </div>
+                ${groups.map(group => `
+                    <section class="mb-8 last:mb-0">
+                        <div class="flex items-center gap-3 mb-4"><span class="w-1.5 h-6 rounded-full bg-purple-500"></span><h3 class="text-lg font-black">${group.title}</h3><span class="text-[10px] text-mut">${group.people.length}</span></div>
+                        <div class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                            ${group.people.map(person => `
+                                <button type="button" onclick="closeMembersDirectory();openLeaderModal('${escapeAttr(person.id)}')" class="group overflow-hidden rounded-2xl text-start border border-purple-400/20 theme-surface hover:border-purple-400/70 hover:-translate-y-1 transition-all shadow-lg">
+                                    <div class="relative h-40 sm:h-48 overflow-hidden" style="background:linear-gradient(160deg,#100821,#29134d 58%,#6d28d9)">
+                                        ${person.photoDataUrl ? `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name || person.role)}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">` : `<div class="w-full h-full flex flex-col items-center justify-center text-purple-200/80"><svg class="w-14 h-14 mb-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/></svg><span class="text-[10px] font-semibold">الصورة غير متوفرة</span></div>`}
+                                        <span class="absolute top-3 right-3 text-[9px] font-black px-2.5 py-1 rounded-full bg-black/45 text-white border border-white/15">IRIS</span>
+                                    </div>
+                                    <div class="p-4"><h4 class="font-black text-sm leading-relaxed">${escapeAttr(!person.name || person.name === '-' ? 'لم يُعلن الاسم بعد' : person.name)}</h4><p class="text-xs text-purple-700 dark:text-purple-200 font-bold mt-1 leading-relaxed">${escapeAttr(person.role || '')}</p><p class="text-[10px] text-sec mt-3 line-clamp-2">${escapeAttr(person.bio && person.bio !== 'لم تُنشر نبذة' ? person.bio : 'يمكن إضافة نبذة تعريفية لهذا العضو.')}</p><span class="inline-flex items-center gap-1 mt-3 text-[10px] font-black text-purple-600 dark:text-purple-300">عرض الملف <span>←</span></span></div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </section>
+                `).join('')}
+                <p class="text-[10px] text-mut text-center border-t border-thm pt-5 mt-7">تُعرض الصور والبيانات المنشورة فقط؛ الخانات التي لا تتوفر لها صورة أو نبذة تظهر بوضوح على أنها غير متاحة.</p>
+            `;
+            const modal = document.getElementById('members-directory-modal');
+            modal.classList.remove('hidden'); modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMembersDirectory() {
+            const modal = document.getElementById('members-directory-modal');
+            if (!modal) return;
+            modal.classList.add('hidden'); modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openLeaderModal(id) {
+            const person = getStructureMemberById(id) || state.structure.founder;
+            const photoBox = document.getElementById('lm-photo-box');
+            if (photoBox) {
+                if (person.photoDataUrl) {
+                    photoBox.innerHTML = `<img src="${person.photoDataUrl}" alt="${escapeAttr(person.name || person.role)}" class="w-full h-full object-cover">`;
+                } else {
+                    photoBox.innerHTML = `
+                        <svg class="w-14 h-14 text-purple-500/80" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zm0 2c-3.866 0-7 3.134-7 7v1h14v-1c0-3.866-3.134-7-7-7z"/>
+                        </svg>
+                        <span class="text-[10px] text-mut mt-0.5">${t('unknownPhoto')}</span>
+                    `;
+                }
+            }
+
+            document.getElementById('lm-name').textContent = person.name || '-';
+            document.getElementById('lm-role').textContent = person.role || '';
+            document.getElementById('lm-bio-label').textContent = t('bioLabel');
+            document.getElementById('lm-tasks-label').textContent = t('tasksLabel');
+            document.getElementById('lm-bio').textContent = (!person.bio || person.bio === 'لم تُنشر نبذة') ? t('noBio') : person.bio;
+            document.getElementById('lm-tasks').textContent = (!person.tasks || person.tasks === 'لم تُنشر نبذة') ? t('noBio') : person.tasks;
+
+            const m = document.getElementById('leader-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeLeaderModal() {
+            const m = document.getElementById('leader-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function renderStructureView() {
+            const root = document.getElementById('structure-root');
+            if (root) {
+                root.innerHTML = renderStructurePage();
+            }
+        }
+
+        function applyStTheme() {
+            document.documentElement.setAttribute('data-theme', state.theme);
+            const icon = document.getElementById('st-theme-icon');
+            if (icon) icon.textContent = state.theme === 'dark' ? '☀' : '☾';
+        }
+
+        function toggleStTheme() {
+            state.theme = state.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('iris_v7_theme', state.theme);
+            applyStTheme();
+        }
+
+        function applyStLang() {
+            const isEn = state.lang === 'en';
+            document.documentElement.lang = isEn ? 'en' : 'ar';
+            document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+            const lbl = document.getElementById('st-lang-label');
+            const title = document.getElementById('st-brand-title');
+            if (lbl) lbl.textContent = isEn ? 'عربي' : 'EN';
+            if (title) title.textContent = isEn ? 'Movement Structure — Iris National Movement' : 'هيكلة الحركة — حركة إيرس الوطنية';
+        }
+
+        function toggleStLang() {
+            state.lang = state.lang === 'ar' ? 'en' : 'ar';
+            localStorage.setItem('iris_v7_lang', state.lang);
+            applyStLang();
+            renderStructureView();
+        }
+
+        applyStTheme();
+        applyStLang();
+        renderStructureView();
+    </script>
+</body>
+</html>
